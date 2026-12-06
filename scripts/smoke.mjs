@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+
+const origin = 'https://luchtar.codefusion.cl';
+const dist = new URL('../dist/', import.meta.url);
+const read = (file) => readFile(new URL(file, dist), 'utf8');
+const pages = [
+  ['index.html', 'en', '/', 'Your engineering stack.'],
+  ['es/index.html', 'es', '/es/', 'Tu entorno de ingeniería.'],
+  ['404.html', 'en', '/404.html', 'Page not found'],
+];
+
+for (const [file, lang, path, heading] of pages) {
+  const html = await read(file);
+  assert.ok(html.includes(`<html lang="${lang}">`), file);
+  assert.ok(html.includes(heading), file);
+  assert.doesNotMatch(html, /<script\b/, file);
+
+  for (const [, target] of html.matchAll(/\b(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
+    const url = new URL(target, new URL(path, origin));
+    const destination = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
+    const asset = new URL(destination.slice(1), dist);
+    const bytes = await readFile(asset);
+    if (url.hash) {
+      assert.ok(bytes.toString().includes(`id="${url.hash.slice(1)}"`), target);
+    }
+  }
+
+  if (file === '404.html') {
+    assert.ok(html.includes('name="robots" content="noindex"'));
+    continue;
+  }
+
+  assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), file);
+  for (const [alternate, url] of [['en', '/'], ['es', '/es/'], ['x-default', '/']]) {
+    assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
+  }
+  assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
+  assert.ok(html.includes(lang === 'en' ? 'Powered by ChatGPT.' : 'Impulsado por ChatGPT.'), file);
+}
+
+const sitemap = await read('sitemap.xml');
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), [
+  `${origin}/`,
+  `${origin}/es/`,
+]);
+assert.ok((await read('robots.txt')).includes(`Sitemap: ${origin}/sitemap.xml`));
+
+const brandHashes = {
+  'favicon.svg': '575a6aa2dd146090e02415f87e712faa98f416beb8a65296d892fac4d46d1f5c',
+  'isotipo-dark.svg': 'b863a3453ab79736733d0b248e9cf634ec3d866f026c0accaa16ea2266d72d82',
+  'logo-dark.svg': '68688668bf550e74c9eadd2d4e525750adcc049275e2b5363db296c058fcd7c2',
+};
+for (const [file, hash] of Object.entries(brandHashes)) {
+  const bytes = await readFile(new URL(`brand/${file}`, dist));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, file);
+}
+
+for (const file of ['space-grotesk', 'ibm-plex-mono']) {
+  assert.match(await read(`licenses/${file}.txt`), /SIL OPEN FONT LICENSE/i);
+}
+
+console.log('Smoke passed: EN, ES, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');

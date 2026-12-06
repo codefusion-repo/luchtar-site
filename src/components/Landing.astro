@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content, docs, type Language } from '../site';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy = content[lang];
+const benefitMarks = ['>_', '↳', '[]', '≡'];
+---
+<BaseLayout lang={lang}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">{copy.category}</p>
+        <h1 id="hero-title">{copy.headline[0]} <span>{copy.headline[1]}</span></h1>
+        <p class="hero-description">{copy.description}</p>
+        <div class="actions">
+          <a class="button primary" href={docs.install}>{copy.start} <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#overview">{copy.overview} <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="tagline">{copy.tagline}</p>
+      </div>
+
+      <figure class="architecture">
+        <figcaption><span class="signal" aria-hidden="true"></span>{copy.architecture}</figcaption>
+        <div class="diagram">
+          <h2>{copy.local}</h2>
+          <p class="path"><span>{copy.browser}</span> → <span>Local Bridge</span> → <span>WSL2</span></p>
+          <div class="runtime">
+            <strong>{copy.runtime}</strong>
+            <div class="runtime-tools"><span>{copy.tui}</span><span>{copy.codex}</span></div>
+          </div>
+          <p class="diagram-note">{copy.localNote}</p>
+        </div>
+        <div class="diagram remote">
+          <h2>{copy.remote}</h2>
+          <p class="path"><span>{copy.browser}</span> → <span>GitHub</span></p>
+          <p class="diagram-note">{copy.remoteNote}</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="overview">
+    <h2>{copy.benefitsTitle}</h2>
+    <div class="benefits">
+      {copy.benefits.map(({ title, text }, index) => (
+        <article>
+          <span class="benefit-mark" aria-hidden="true">{benefitMarks[index]}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-band" id="quickstart">
+    <div class="wrap section split">
+      <div>
+        <h2>{copy.quickstart}</h2>
+        <div class="quick-links">
+          <a class="button primary" href={docs.install}>{copy.installDocs} <span aria-hidden="true">↗</span></a>
+          <a href={docs.bridge}>{copy.bridgeDocs} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <ol class="steps">
+        {copy.steps.map(({ title, text }, index) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            {index === 2 && <pre><code>project-os-v3</code></pre>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section" id="integrations">
+    <h2>{copy.integrations}</h2>
+    <p class="section-intro">{copy.integrationIntro}</p>
+    <dl class="integration-grid">
+      {copy.integrationGroups.map(({ title, text }) => (
+        <div><dt>{title}</dt><dd>{text}</dd></div>
+      ))}
+    </dl>
+    <p class="section-intro">{copy.netlify} <a href={docs.deployment}>{copy.deploymentDocs} <span aria-hidden="true">↗</span></a></p>
+    <aside class="control">
+      <h3>{copy.control.title}</h3>
+      <p>{copy.control.text}</p>
+    </aside>
+  </section>
+</BaseLayout>
