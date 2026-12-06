@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/site.css';
+import { content, docs, project, routes, type Language } from '../site';
+
+interface Props {
+  lang: Language;
+  missing?: boolean;
+}
+
+const { lang, missing = false } = Astro.props;
+const copy = content[lang];
+const title = missing ? '404 | Luchtar' : copy.title;
+const canonical = new URL(routes[lang], Astro.site);
+const navIds = ['overview', 'quickstart', 'integrations'];
+const footerUrls = [docs.product, docs.releases, docs.support, docs.security, docs.license, docs.trademarks];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0C0F14" />
+    <title>{title}</title>
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    {missing ? <meta name="robots" content="noindex" /> : (
+      <>
+        <meta name="description" content={copy.description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={new URL(routes.en, Astro.site)} />
+        <link rel="alternate" hreflang="es" href={new URL(routes.es, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(routes.en, Astro.site)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={copy.description} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={routes[lang]}>
+          <img src="/brand/logo-dark.svg" width="420" height="120" alt="Luchtar by CodeFusion" />
+        </a>
+        <nav class="section-nav" aria-label={lang === 'en' ? 'Main navigation' : 'Navegación principal'}>
+          {copy.nav.map((label, index) => <a href={`${missing ? routes[lang] : ''}#${navIds[index]}`}>{label}</a>)}
+        </nav>
+        <div class="header-links">
+          <nav class="languages" aria-label={copy.language}>
+            <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={!missing && lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href="/es/" lang="es" hreflang="es" aria-label="Español" aria-current={!missing && lang === 'es' ? 'page' : undefined}>ES</a>
+          </nav>
+          <a class="github" href={project}>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-brand"><img src="/brand/isotipo-dark.svg" width="40" height="40" alt="" /> Luchtar by CodeFusion</p>
+          <p>{copy.independence}</p>
+          <p>{copy.licensing}</p>
+        </div>
+        <ul class="footer-links">
+          {copy.footerLinks.map((label, index) => <li><a href={footerUrls[index]}>{label}</a></li>)}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
