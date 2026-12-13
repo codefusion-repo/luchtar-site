@@ -46,6 +46,7 @@ for (const [file, lang, path, heading] of pages) {
   }
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
+  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
   assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
   assert.ok(html.includes('<pre><code>curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer
     + '; if ($LASTEXITCODE -eq 0) { .\\luchtar-install.ps1 }</code></pre>'), file);

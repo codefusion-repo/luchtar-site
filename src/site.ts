@@ -11,6 +11,7 @@ export const docs = {
   releases: `${project}/releases`,
   support: `${project}/blob/main/SUPPORT.md`,
   security: `${project}/blob/main/SECURITY.md`,
+  privacy: `${project}/blob/main/local-bridge/SECURITY.md#privacidad`,
   license: `${project}/blob/main/LICENSE`,
   trademarks: `${project}/blob/main/TRADEMARKS.md`,
 };
@@ -50,7 +51,7 @@ type Content = {
   netlify: string;
   deploymentDocs: string;
   control: Item;
-  footerLinks: [string, string, string, string, string, string];
+  footerLinks: [string, string, string, string, string, string, string];
   independence: string;
   licensing: string;
 };
@@ -104,7 +105,7 @@ export const content = {
     netlify: 'Netlify supports native OAuth; an existing PAT reference in Infisical is an optional separate path via Universal Auth.',
     deploymentDocs: 'Web deployment docs',
     control: { title: 'Control stays with your accounts', text: 'Local commands run with your WSL user permissions. Connected services apply their own access controls, limits and quotas. Review the scope before authorizing work.' },
-    footerLinks: ['Product docs', 'Releases', 'Support', 'Private vulnerability reporting', 'Apache-2.0', 'Trademark policy'],
+    footerLinks: ['Product docs', 'Releases', 'Support', 'Private vulnerability reporting', 'Privacy', 'Apache-2.0', 'Trademark policy'],
     independence: 'Luchtar is an independent CodeFusion project. OpenAI does not sponsor or endorse it.',
     licensing: 'Apache-2.0 covers the software. Brand identities are governed separately.',
   },
@@ -156,7 +157,7 @@ export const content = {
     netlify: 'Netlify admite OAuth nativo; una referencia PAT existente en Infisical es una ruta opcional separada mediante Universal Auth.',
     deploymentDocs: 'Documentación de despliegue web',
     control: { title: 'El control sigue en tus cuentas', text: 'Los comandos locales se ejecutan con los permisos de tu usuario de WSL. Cada servicio conectado aplica sus propios controles de acceso, límites y cuotas. Revisa el alcance antes de autorizar el trabajo.' },
-    footerLinks: ['Documentación del producto', 'Releases', 'Soporte', 'Reporte privado de vulnerabilidades', 'Apache-2.0', 'Política de marca'],
+    footerLinks: ['Documentación del producto', 'Releases', 'Soporte', 'Reporte privado de vulnerabilidades', 'Privacidad', 'Apache-2.0', 'Política de marca'],
     independence: 'Luchtar es un proyecto independiente de CodeFusion. OpenAI no lo patrocina ni lo avala.',
     licensing: 'Apache-2.0 cubre el software. Las identidades de marca se rigen por separado.',
   },
