@@ -37,6 +37,13 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
+  assert.ok(html.includes('project-os-v3#conectar-con-chatgpt'), file);
+  assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
+  assert.ok(html.includes('luchtar-install.ps1'), file);
+  assert.doesNotMatch(html, /<pre><code>project-os-v3<\/code><\/pre>/, file);
+  assert.ok(html.includes(lang === 'en' ? 'Project OS · engineering methodology' : 'Project OS · metodología de ingeniería'), file);
+  assert.ok(html.includes(lang === 'en' ? 'WSL2 setup guide' : 'Guía de preparación WSL2'), file);
+
   assert.ok(html.includes(lang === 'en' ? 'Powered by ChatGPT.' : 'Impulsado por ChatGPT.'), file);
 }
 

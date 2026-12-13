@@ -55,6 +55,15 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
         </article>
       ))}
     </div>
+    <figure class="architecture product-components">
+      <figcaption><span class="signal" aria-hidden="true"></span>{copy.productArchitecture}</figcaption>
+      <div class="diagram">
+        <strong>Luchtar by CodeFusion</strong>
+        <ul class="runtime-tools" role="list">
+          {copy.components.map((component) => <li><span>{component}</span></li>)}
+        </ul>
+      </div>
+    </figure>
   </section>
 
   <section class="section-band" id="quickstart">
@@ -71,7 +80,7 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
           <li>
             <h3>{title}</h3>
             <p>{text}</p>
-            {index === 2 && <pre><code>project-os-v3</code></pre>}
+            {index === 2 && <pre><code>luchtar</code></pre>}
           </li>
         ))}
       </ol>

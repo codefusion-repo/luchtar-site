@@ -145,3 +145,7 @@ dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }
 @media (max-width: 27rem) {
   .benefits, .integration-grid { grid-template-columns: 1fr; }
 }
+
+.product-components { margin-top: 1.5rem; }
+.product-components ul { list-style: none; padding: 0; }
+.product-components li { line-height: 2; }
