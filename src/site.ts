@@ -88,8 +88,8 @@ export const content = {
     quickstart: 'Get started on WSL2',
     steps: [
       { title: 'Prepare Windows', text: 'Use 64-bit PowerShell on a Windows host with WSL2 and virtualization support. Luchtar prepares a dedicated Ubuntu 24.04 environment with a non-privileged operator.' },
-      { title: 'Register the official command', text: 'Follow the official installation guide: save and verify luchtar-install.ps1, then run it in PowerShell. Registration preserves user PATH and checks the canonical main revision.' },
-      { title: 'Install or open Luchtar', text: 'Run the command below in PowerShell. Review any proposed WSL changes and configure only the tools you need. For local execution from ChatGPT, follow the authenticated Bridge setup.' },
+      { title: 'Register the official command', text: 'Follow the guide to confirm the latest main commit on GitHub. Download luchtar-install.ps1 once from Raw at that commit. Review the file before running it in PowerShell.' },
+      { title: 'Install or open Luchtar', text: 'Run the command below in PowerShell. Review the WSL changes, then use the TUI for diagnostics and updates. Connect Local Bridge if you want ChatGPT to run local Jobs.' },
     ],
     installDocs: 'Official installation guide',
     bridgeDocs: 'Local Bridge docs',
@@ -140,8 +140,8 @@ export const content = {
     quickstart: 'Empieza con WSL2',
     steps: [
       { title: 'Prepara Windows', text: 'Usa PowerShell de 64 bits en un equipo Windows compatible con WSL2 y virtualización. Luchtar prepara un entorno Ubuntu 24.04 dedicado con un operador sin privilegios.' },
-      { title: 'Registra el comando oficial', text: 'Sigue la guía oficial: guarda y verifica luchtar-install.ps1 y ejecútalo en PowerShell. El registro conserva el PATH de usuario y comprueba la revisión canónica de main.' },
-      { title: 'Instala o abre Luchtar', text: 'Ejecuta el comando indicado en PowerShell. Revisa los cambios propuestos de WSL y configura solo las herramientas necesarias. Para ejecutar localmente desde ChatGPT, sigue el alta autenticada de Bridge.' },
+      { title: 'Registra el comando oficial', text: 'Sigue la guía para confirmar el último commit de main en GitHub. Descarga una vez luchtar-install.ps1 desde Raw en ese commit. Revisa el archivo antes de ejecutarlo en PowerShell.' },
+      { title: 'Instala o abre Luchtar', text: 'Ejecuta el comando indicado en PowerShell. Revisa los cambios de WSL y usa la TUI para diagnóstico y actualización. Conecta Local Bridge si quieres ejecutar Jobs locales desde ChatGPT.' },
     ],
     installDocs: 'Guía oficial de instalación',
     bridgeDocs: 'Documentación de Local Bridge',
