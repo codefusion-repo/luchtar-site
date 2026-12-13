@@ -39,7 +39,7 @@ for (const [file, lang, path, heading] of pages) {
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
   assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
-  for (const term of ['main', 'GitHub', 'Raw', 'luchtar-install.ps1', 'PowerShell',
+  for (const term of ['luchtar-install.ps1', 'PowerShell', lang === 'en' ? 'Accept registration.' : 'Acepta el registro.',
                       lang === 'en' ? 'diagnostics and updates' : 'diagnóstico y actualización']) {
     assert.ok(html.includes(term), file);
   }
