@@ -5,7 +5,7 @@ export const project = 'https://github.com/codefusion-repo/project-os-v3';
 export const docs = {
   install: `${project}#instalar-y-actualizar`,
   product: `${project}/blob/main/docs/PRODUCT.md`,
-  bridge: `${project}#conectar-con-chatgpt`,
+  bridge: `${project}/blob/main/local-bridge/README.md`,
   deployment: `${project}/blob/main/local-bridge/WEB-DEPLOYMENT.md`,
   methodology: `${project}/blob/main/PROJECT_OS.md`,
   releases: `${project}/releases`,

@@ -37,7 +37,7 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
-  assert.ok(html.includes('project-os-v3#conectar-con-chatgpt'), file);
+  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
   assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
   assert.ok(html.includes('luchtar-install.ps1'), file);
   assert.doesNotMatch(html, /<pre><code>project-os-v3<\/code><\/pre>/, file);
