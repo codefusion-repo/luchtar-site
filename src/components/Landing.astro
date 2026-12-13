@@ -8,6 +8,18 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = content[lang];
+const registration = `& {
+    $ErrorActionPreference = 'Stop'
+    $base = [Environment]::GetFolderPath('LocalApplicationData')
+    $dir = New-Item -ItemType Directory -Path $base -Name ([guid]::NewGuid())
+    $file = Join-Path $dir.FullName 'luchtar-install.ps1'
+    $url = 'https://luchtar.codefusion.cl/luchtar-install.ps1'
+    $raw = 'https://raw.githubusercontent.com/codefusion-repo/project-os-v3/main/luchtar-install.ps1'
+    $result = curl.exe -q -fsSL --proto '=https' --max-redirs 1 -o $file -w '%{http_code} %{url_effective}' $url
+    if ($LASTEXITCODE -ne 0 -or $result -cne "200 $raw") { throw 'Descarga no confirmada' }
+    Set-Content -LiteralPath $file -Stream Zone.Identifier -Encoding Ascii -Value '[ZoneTransfer]','ZoneId=3'
+    if ((Read-Host "Ejecutar $file [s/N]") -eq 's') { & $file }
+}`;
 const benefitMarks = ['>_', '↳', '[]', '≡'];
 ---
 <BaseLayout lang={lang}>
@@ -80,6 +92,7 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
           <li>
             <h3>{title}</h3>
             <p>{text}</p>
+            {index === 1 && <pre><code>{registration}</code></pre>}
             {index === 2 && <pre><code>luchtar</code></pre>}
           </li>
         ))}

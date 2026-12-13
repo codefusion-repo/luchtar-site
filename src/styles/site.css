@@ -116,7 +116,7 @@ figcaption { display: flex; align-items: center; gap: .65rem; padding: .85rem 1.
 .section-band { background: var(--slate); border-block: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; }
 .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.3rem; }
-.steps { margin: 0; padding-inline-start: 1.7rem; }
+.steps { min-width: 0; margin: 0; padding-inline-start: 1.7rem; }
 .steps li { padding-inline-start: .35rem; }
 .steps li + li { margin-top: 1.15rem; }
 .steps li::marker { font-family: var(--mono); color: var(--lime); }
