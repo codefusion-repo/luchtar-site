@@ -88,7 +88,7 @@ export const content = {
     quickstart: 'Get started on WSL2',
     steps: [
       { title: 'Prepare Windows', text: 'Use 64-bit PowerShell on a Windows host with WSL2 and virtualization support. Luchtar prepares a dedicated Ubuntu 24.04 environment with a non-privileged operator.' },
-      { title: 'Register the official command', text: 'Once the site and installer are published together, paste this block into PowerShell. Review the local file, type s to run it and confirm registration. Stop if Windows policy blocks the unsigned script.' },
+      { title: 'Register the official command', text: 'Once the site and installer are published together, run this command in PowerShell from a new, private, empty folder. Confirm registration. Stop if Windows policy blocks the script.' },
       { title: 'Install or open Luchtar', text: 'Run the command below in PowerShell. Review the WSL changes, then use the TUI for diagnostics and updates. On later launches you can accept or skip a verified update. Run luchtar again after success. Local Bridge is optional.' },
     ],
     installDocs: 'Official installation guide',
@@ -140,7 +140,7 @@ export const content = {
     quickstart: 'Empieza con WSL2',
     steps: [
       { title: 'Prepara Windows', text: 'Usa PowerShell de 64 bits en un equipo Windows compatible con WSL2 y virtualización. Luchtar prepara un entorno Ubuntu 24.04 dedicado con un operador sin privilegios.' },
-      { title: 'Registra el comando oficial', text: 'Cuando el sitio y el instalador estén publicados juntos, pega el bloque en PowerShell. Revisa el archivo local, escribe s para ejecutarlo y confirma el registro. Si Windows bloquea el script sin firma, detente.' },
+      { title: 'Registra el comando oficial', text: 'Cuando el sitio y el instalador estén publicados juntos, ejecuta este comando en PowerShell desde una carpeta privada nueva y vacía. Confirma el registro. Si Windows bloquea el script, detente.' },
       { title: 'Instala o abre Luchtar', text: 'Ejecuta el comando indicado en PowerShell. Revisa los cambios de WSL y usa la TUI para diagnóstico y actualización. En los siguientes inicios puedes aceptar u omitir una actualización verificada. Tras el éxito, repite luchtar. Local Bridge es opcional.' },
     ],
     installDocs: 'Guía oficial de instalación',

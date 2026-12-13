@@ -47,8 +47,9 @@ for (const [file, lang, path, heading] of pages) {
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
   assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
-  for (const term of [origin + installer, raw, 'curl.exe -q', '$LASTEXITCODE', 'Zone.Identifier', 'ZoneId=3',
-                      'Read-Host', '&amp; $file', 'PowerShell', lang === 'en' ? 'confirm registration' : 'confirma el registro',
+  assert.ok(html.includes('<pre><code>curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer
+    + '; if ($LASTEXITCODE -eq 0) { .\\luchtar-install.ps1 }</code></pre>'), file);
+  for (const term of ['PowerShell', lang === 'en' ? 'Confirm registration.' : 'Confirma el registro.',
                       lang === 'en' ? 'diagnostics and updates' : 'diagnóstico y actualización']) {
     assert.ok(html.includes(term), file);
   }
