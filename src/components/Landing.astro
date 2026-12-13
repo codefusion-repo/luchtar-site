@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = content[lang];
+const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://luchtar.codefusion.cl/luchtar-install.ps1; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`;
 const benefitMarks = ['>_', '↳', '[]', '≡'];
 ---
 <BaseLayout lang={lang}>
@@ -55,6 +56,15 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
         </article>
       ))}
     </div>
+    <figure class="architecture product-components">
+      <figcaption><span class="signal" aria-hidden="true"></span>{copy.productArchitecture}</figcaption>
+      <div class="diagram">
+        <strong>Luchtar by CodeFusion</strong>
+        <ul class="runtime-tools" role="list">
+          {copy.components.map((component) => <li><span>{component}</span></li>)}
+        </ul>
+      </div>
+    </figure>
   </section>
 
   <section class="section-band" id="quickstart">
@@ -71,7 +81,8 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
           <li>
             <h3>{title}</h3>
             <p>{text}</p>
-            {index === 2 && <pre><code>project-os-v3</code></pre>}
+            {index === 1 && <pre><code>{registration}</code></pre>}
+            {index === 2 && <pre><code>luchtar</code></pre>}
           </li>
         ))}
       </ol>

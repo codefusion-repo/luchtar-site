@@ -5,6 +5,14 @@ import { readFile } from 'node:fs/promises';
 const origin = 'https://luchtar.codefusion.cl';
 const dist = new URL('../dist/', import.meta.url);
 const read = (file) => readFile(new URL(file, dist), 'utf8');
+const installer = '/luchtar-install.ps1';
+const raw = 'https://raw.githubusercontent.com/codefusion-repo/project-os-v3/main' + installer;
+const netlify = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
+assert.ok(netlify.includes(`[[redirects]]
+  from = "${installer}"
+  to = "${raw}"
+  status = 302`));
+await assert.rejects(read('luchtar-install.ps1'), { code: 'ENOENT' });
 const pages = [
   ['index.html', 'en', '/', 'Your engineering stack.'],
   ['es/index.html', 'es', '/es/', 'Tu entorno de ingeniería.'],
@@ -37,6 +45,20 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
   assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
+  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
+  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
+  assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
+  assert.ok(html.includes('<pre><code>curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer
+    + '; if ($LASTEXITCODE -eq 0) { .\\luchtar-install.ps1 }</code></pre>'), file);
+  for (const term of ['PowerShell', lang === 'en' ? 'Confirm registration.' : 'Confirma el registro.',
+                      lang === 'en' ? 'diagnostics and updates' : 'diagnóstico y actualización']) {
+    assert.ok(html.includes(term), file);
+  }
+  assert.doesNotMatch(html, /Bypass|Unblock-File|Invoke-Expression|\biex\b/i, file);
+  assert.doesNotMatch(html, /<pre><code>project-os-v3<\/code><\/pre>/, file);
+  assert.ok(html.includes(lang === 'en' ? 'Project OS · engineering methodology' : 'Project OS · metodología de ingeniería'), file);
+  assert.ok(html.includes(lang === 'en' ? 'WSL2 setup guide' : 'Guía de preparación WSL2'), file);
+
   assert.ok(html.includes(lang === 'en' ? 'Powered by ChatGPT.' : 'Impulsado por ChatGPT.'), file);
 }
 
@@ -61,4 +83,4 @@ for (const file of ['space-grotesk', 'ibm-plex-mono']) {
   assert.match(await read(`licenses/${file}.txt`), /SIL OPEN FONT LICENSE/i);
 }
 
-console.log('Smoke passed: EN, ES, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');
+console.log('Smoke passed: EN, ES, registration and redirect, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');

@@ -14,7 +14,7 @@ const copy = content[lang];
 const title = missing ? '404 | Luchtar' : copy.title;
 const canonical = new URL(routes[lang], Astro.site);
 const navIds = ['overview', 'quickstart', 'integrations'];
-const footerUrls = [docs.product, docs.releases, docs.support, docs.security, docs.license, docs.trademarks];
+const footerUrls = [docs.product, docs.releases, docs.support, docs.security, docs.privacy, docs.license, docs.trademarks];
 ---
 <!doctype html>
 <html lang={lang}>

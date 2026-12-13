@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/luchtar-install.ps1"
+  to = "https://raw.githubusercontent.com/codefusion-repo/project-os-v3/main/luchtar-install.ps1"
+  status = 302
