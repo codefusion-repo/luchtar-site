@@ -8,8 +8,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = content[lang];
-const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://luchtar.codefusion.cl/luchtar-install.ps1; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`;
-const benefitMarks = ['>_', '↳', '[]', '≡'];
 ---
 <BaseLayout lang={lang}>
   <section class="hero" aria-labelledby="hero-title">
@@ -22,85 +20,71 @@ const benefitMarks = ['>_', '↳', '[]', '≡'];
           <a class="button primary" href={docs.install}>{copy.start} <span aria-hidden="true">↗</span></a>
           <a class="button" href="#overview">{copy.overview} <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="tagline">{copy.tagline}</p>
       </div>
-
-      <figure class="architecture">
-        <figcaption><span class="signal" aria-hidden="true"></span>{copy.architecture}</figcaption>
-        <div class="diagram">
-          <h2>{copy.local}</h2>
-          <p class="path"><span>{copy.browser}</span> → <span>Local Bridge</span> → <span>WSL2</span></p>
-          <div class="runtime">
-            <strong>{copy.runtime}</strong>
-            <div class="runtime-tools"><span>{copy.tui}</span><span>{copy.codex}</span></div>
-          </div>
-          <p class="diagram-note">{copy.localNote}</p>
-        </div>
-        <div class="diagram remote">
-          <h2>{copy.remote}</h2>
-          <p class="path"><span>{copy.browser}</span> → <span>GitHub</span></p>
-          <p class="diagram-note">{copy.remoteNote}</p>
-        </div>
+      <figure class="monitor">
+        <figcaption><img src="/brand/isotipo-dark.svg" width="34" height="34" alt="" /> Job Monitor</figcaption>
+        <blockquote>{copy.task}</blockquote>
+        <ul role="list">
+          <li><span>store / test</span><strong>SUCCEEDED</strong></li>
+          <li><span>mobile / build</span><strong>RUNNING</strong></li>
+        </ul>
+        <p>{copy.monitor}</p>
+        <small>{copy.sample}</small>
       </figure>
     </div>
   </section>
 
-  <section class="wrap section" id="overview">
-    <h2>{copy.benefitsTitle}</h2>
-    <div class="benefits">
-      {copy.benefits.map(({ title, text }, index) => (
-        <article>
-          <span class="benefit-mark" aria-hidden="true">{benefitMarks[index]}</span>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </article>
+  <section class="wrap section split" id="overview" aria-labelledby="examples-title">
+    <div>
+      <h2 id="examples-title">{copy.examples}</h2>
+      <p class="section-intro">{copy.intro}</p>
+    </div>
+    <div class="scenarios">
+      {copy.scenarios.map(({ title, ask, result, link, url }, index) => (
+        <details open={index === 0}>
+          <summary>{title}</summary>
+          <blockquote>{ask}</blockquote>
+          <h3>{copy.check}</h3>
+          <p>{result}</p>
+          <a href={url}>{link} <span aria-hidden="true">↗</span></a>
+        </details>
       ))}
     </div>
-    <figure class="architecture product-components">
-      <figcaption><span class="signal" aria-hidden="true"></span>{copy.productArchitecture}</figcaption>
-      <div class="diagram">
-        <strong>Luchtar by CodeFusion</strong>
-        <ul class="runtime-tools" role="list">
-          {copy.components.map((component) => <li><span>{component}</span></li>)}
-        </ul>
-      </div>
-    </figure>
   </section>
 
-  <section class="section-band" id="quickstart">
+  <section class="section-band" id="quickstart" aria-labelledby="start-title">
     <div class="wrap section split">
       <div>
-        <h2>{copy.quickstart}</h2>
-        <div class="quick-links">
-          <a class="button primary" href={docs.install}>{copy.installDocs} <span aria-hidden="true">↗</span></a>
-          <a href={docs.bridge}>{copy.bridgeDocs} <span aria-hidden="true">↗</span></a>
+        <h2 id="start-title">{copy.quickstart}</h2>
+        <p class="section-intro">{copy.requirements}</p>
+        <div class="actions">
+          <a class="button primary" href={docs.product}>{copy.guide} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <ol class="steps">
-        {copy.steps.map(({ title, text }, index) => (
+        {copy.steps.map(({ title, text, url }) => (
           <li>
-            <h3>{title}</h3>
+            <h3><a href={url}>{title}</a></h3>
             <p>{text}</p>
-            {index === 1 && <pre><code>{registration}</code></pre>}
-            {index === 2 && <pre><code>luchtar</code></pre>}
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="wrap section" id="integrations">
-    <h2>{copy.integrations}</h2>
-    <p class="section-intro">{copy.integrationIntro}</p>
+  <section class="wrap section" id="integrations" aria-labelledby="tools-title">
+    <h2 id="tools-title">{copy.integrations}</h2>
     <dl class="integration-grid">
-      {copy.integrationGroups.map(({ title, text }) => (
+      {copy.groups.map(({ title, text }) => (
         <div><dt>{title}</dt><dd>{text}</dd></div>
       ))}
     </dl>
-    <p class="section-intro">{copy.netlify} <a href={docs.deployment}>{copy.deploymentDocs} <span aria-hidden="true">↗</span></a></p>
-    <aside class="control">
-      <h3>{copy.control.title}</h3>
-      <p>{copy.control.text}</p>
-    </aside>
+    <p class="control">{copy.control}</p>
+    <p class="section-intro"><a href={docs.methodology}>{copy.method}</a></p>
+    <div class="quick-links">
+      <a href={docs.tools}>{copy.tools}</a>
+      <a href={docs.recovery}>{copy.recovery}</a>
+      <a href={docs.help}>{copy.help}</a>
+    </div>
   </section>
 </BaseLayout>

@@ -13,9 +13,14 @@ assert.ok(netlify.includes(`[[redirects]]
   to = "${raw}"
   status = 302`));
 await assert.rejects(read('luchtar-install.ps1'), { code: 'ENOENT' });
+const project = 'https://github.com/codefusion-repo/project-os-v3';
+const guide = process.argv[2] && await readFile(process.argv[2], 'utf8');
+const headings = new Set(guide?.match(/^#{2,4} .+$/gm)?.map(line =>
+  line.replace(/^#+ /, '').toLowerCase().replaceAll(' ', '-')));
+let baseline;
 const pages = [
-  ['index.html', 'en', '/', 'Your engineering stack.'],
-  ['es/index.html', 'es', '/es/', 'Tu entorno de ingeniería.'],
+  ['index.html', 'en', '/', 'Give your agent a task.'],
+  ['es/index.html', 'es', '/es/', 'Pide una tarea.'],
   ['404.html', 'en', '/404.html', 'Page not found'],
 ];
 
@@ -44,22 +49,27 @@ for (const [file, lang, path, heading] of pages) {
   for (const [alternate, url] of [['en', '/'], ['es', '/es/'], ['x-default', '/']]) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
-  assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
-  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+  assert.equal([...html.matchAll(/<details\b/g)].length, 3);
+  assert.equal([...html.matchAll(/<summary>/g)].length, 3);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
-  assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
-  assert.ok(html.includes('<pre><code>curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer
-    + '; if ($LASTEXITCODE -eq 0) { .\\luchtar-install.ps1 }</code></pre>'), file);
-  for (const term of ['PowerShell', lang === 'en' ? 'Confirm registration.' : 'Confirma el registro.',
-                      lang === 'en' ? 'diagnostics and updates' : 'diagnóstico y actualización']) {
+  assert.ok(html.includes('project-os-v3/blob/main/PROJECT_OS.md'), file);
+  assert.doesNotMatch(html, /curl\.exe|Invoke-Expression|\biex\b|<script\b/i, file);
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
+  const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
+  baseline ??= sections;
+  assert.deepEqual(sections, baseline, 'Both languages must reach the same guide sections');
+  for (const anchor of ['instalar-y-actualizar', 'primera-tarea', 'proyectos-y-memoria', 'job-monitor', 'qa-android-asistido']) {
+    assert.ok(sections.has(anchor), anchor);
+  }
+  if (guide !== undefined) {
+    for (const anchor of sections) assert.ok(headings.has(anchor), 'Missing guide section: ' + anchor);
+    assert.ok(guide.includes('curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer));
+  }
+  for (const term of ['PowerShell', 'WorkOS', 'Job Monitor', 'Local Bridge', 'Android',
+                      lang === 'en' ? 'Sample projects' : 'Proyectos de ejemplo']) {
     assert.ok(html.includes(term), file);
   }
-  assert.doesNotMatch(html, /Bypass|Unblock-File|Invoke-Expression|\biex\b/i, file);
-  assert.doesNotMatch(html, /<pre><code>project-os-v3<\/code><\/pre>/, file);
-  assert.ok(html.includes(lang === 'en' ? 'Project OS · engineering methodology' : 'Project OS · metodología de ingeniería'), file);
-  assert.ok(html.includes(lang === 'en' ? 'WSL2 setup guide' : 'Guía de preparación WSL2'), file);
-
-  assert.ok(html.includes(lang === 'en' ? 'Powered by ChatGPT.' : 'Impulsado por ChatGPT.'), file);
 }
 
 const sitemap = await read('sitemap.xml');
@@ -83,4 +93,4 @@ for (const file of ['space-grotesk', 'ibm-plex-mono']) {
   assert.match(await read(`licenses/${file}.txt`), /SIL OPEN FONT LICENSE/i);
 }
 
-console.log('Smoke passed: EN, ES, registration and redirect, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');
+console.log('Smoke passed: EN, ES, guide parity, scenarios and redirect, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');
