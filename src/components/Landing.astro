@@ -42,7 +42,7 @@ const commands = [
 
   <section class="wrap section" id="overview" aria-labelledby="examples-title">
     <h2 id="examples-title">{copy.examples}</h2>
-    <p class="section-intro">{copy.intro} <a href={docs.methodology}>Project OS</a> {copy.method}</p>
+    <p class="section-intro">{copy.intro}</p>
     <div class="scenarios">
       {scenarios.map(example => (
         <article>
@@ -103,6 +103,7 @@ const commands = [
     <p class="control">{copy.control}</p>
     <div class="quick-links">
       <a href={docs.tools}>{copy.tools}</a>
+      <a href={docs.methodology}>{copy.method}</a>
       <a href={docs.recovery}>{copy.recovery}</a>
       <a href={docs.help}>{copy.help}</a>
     </div>
