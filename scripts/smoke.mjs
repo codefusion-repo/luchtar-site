@@ -83,16 +83,19 @@ for (const [file, lang, path, heading] of pages) {
   const shared = html.match(/<dl class="wrap shared">([\s\S]+?)<\/dl>/)?.[1];
   assert.ok(shared, file);
   assert.match(shared, lang === 'es' ? /ChatGPT.*Codex.*¿Dónde quedamos/s : /ChatGPT.*Codex.*Where did we leave off/s);
-  const permissions = lang === 'es' ? 'Qué permisos concedes y cómo retirar el acceso' : 'What access you grant and how to revoke it';
-  assert.ok(html.includes(`href="${project}#conectar-con-chatgpt">${permissions}</a>`), file);
   assert.match(shared, /Drive.*Gmail.*Workspace/s);
   assert.match(shared, lang === 'es' ? /dependencias obligatorias.*una sola consulta/ : /required guides.*one request/);
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
+  for (const [name, anchor] of [['Codex CLI', 'empezar-con-codex-cli'], ['ChatGPT', 'conectar-con-chatgpt']]) {
+    const url = `${project}#${anchor}`;
+    assert.equal(links.filter(link => link === url).length, 1, file);
+    assert.ok(html.includes(`<a href="${url}">${name}</a>`), file);
+  }
   const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
   baseline ??= sections;
   assert.deepEqual(sections, baseline, 'Both languages must reach the same guide sections');
-  for (const anchor of ['instalar-y-actualizar', 'configuración-inicial', 'conectar-con-chatgpt', 'primera-tarea',
-                        'empezar-con-codex-cli', 'proyectos-y-memoria', 'guías-oficiales', 'job-monitor', 'qa-android-asistido']) {
+  for (const anchor of ['instalar-y-actualizar', 'configuración-inicial', 'primera-tarea', 'proyectos-y-memoria',
+                        'guías-oficiales', 'job-monitor', 'qa-android-asistido']) {
     assert.ok(sections.has(anchor), anchor);
   }
   if (guide !== undefined) {
