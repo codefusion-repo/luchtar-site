@@ -11,7 +11,7 @@ interface Props {
 
 const { lang, missing = false } = Astro.props;
 const copy = content[lang];
-const title = missing ? '404 | Luchtar' : copy.title;
+const title = missing ? '404 | Luchtar' : copy.headline.join(' ');
 const canonical = new URL(routes[lang], Astro.site);
 const navIds = ['overview', 'quickstart', 'integrations'];
 const footerUrls = [docs.product, docs.releases, docs.support, docs.security, docs.privacy, docs.license, docs.trademarks];
@@ -50,8 +50,8 @@ const footerUrls = [docs.product, docs.releases, docs.support, docs.security, do
         </nav>
         <div class="header-links">
           <nav class="languages" aria-label={copy.language}>
-            <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={!missing && lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href="/es/" lang="es" hreflang="es" aria-label="Español" aria-current={!missing && lang === 'es' ? 'page' : undefined}>ES</a>
+            <a href="/" lang="en" hreflang="en" aria-label="EN · English" aria-current={!missing && lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href="/es/" lang="es" hreflang="es" aria-label="ES · Español" aria-current={!missing && lang === 'es' ? 'page' : undefined}>ES</a>
           </nav>
           <a class="github" href={project}>GitHub <span aria-hidden="true">↗</span></a>
         </div>

@@ -3,10 +3,21 @@ export type Language = keyof typeof routes;
 
 export const project = 'https://github.com/codefusion-repo/project-os-v3';
 export const docs = {
+  product: `${project}#qué-puedes-hacer`,
   install: `${project}#instalar-y-actualizar`,
-  product: `${project}/blob/main/docs/PRODUCT.md`,
-  bridge: `${project}/blob/main/local-bridge/README.md`,
-  deployment: `${project}/blob/main/local-bridge/WEB-DEPLOYMENT.md`,
+  setup: `${project}#configuración-inicial`,
+  bridge: `${project}#conectar-con-chatgpt`,
+  deploy: `${project}#desplegar-una-web`,
+  codex: `${project}#empezar-con-codex-cli`,
+  first: `${project}#primera-tarea`,
+  skills: `${project}#guías-oficiales`,
+  memory: `${project}#proyectos-y-memoria`,
+  jobs: `${project}#job-monitor`,
+  play: `${project}#pruebas-internas-en-google-play`,
+  android: `${project}#qa-android-asistido`,
+  tools: `${project}#integraciones-y-herramientas`,
+  recovery: `${project}#actualización-y-recuperación`,
+  help: `${project}#si-algo-falla`,
   methodology: `${project}/blob/main/PROJECT_OS.md`,
   releases: `${project}/releases`,
   support: `${project}/blob/main/SUPPORT.md`,
@@ -16,149 +27,123 @@ export const docs = {
   trademarks: `${project}/blob/main/TRADEMARKS.md`,
 };
 
-type Item = { title: string; text: string };
-type Content = {
-  title: string;
-  description: string;
-  skip: string;
-  nav: [string, string, string];
-  language: string;
-  category: string;
-  headline: [string, string];
-  tagline: string;
-  start: string;
-  overview: string;
-  architecture: string;
-  local: string;
-  remote: string;
-  browser: string;
-  tui: string;
-  runtime: string;
-  codex: string;
-  localNote: string;
-  remoteNote: string;
-  productArchitecture: string;
-  components: [string, string, string, string, string];
-  benefitsTitle: string;
-  benefits: [Item, Item, Item, Item];
-  quickstart: string;
-  steps: [Item, Item, Item];
-  installDocs: string;
-  bridgeDocs: string;
-  integrations: string;
-  integrationIntro: string;
-  integrationGroups: [Item, Item, Item, Item];
-  netlify: string;
-  deploymentDocs: string;
-  control: Item;
-  footerLinks: [string, string, string, string, string, string, string];
-  independence: string;
-  licensing: string;
-};
+export const tools = [
+  { en: 'Code and agents', es: 'Código y agentes', items: 'Git, GitHub CLI, Codex CLI, Local Bridge' },
+  { en: 'Data and services', es: 'Datos y servicios', items: 'Supabase, Firebase, Infisical, Sentry' },
+  { en: 'Files and email', es: 'Archivos y correo', items: 'Google Drive, Resend' },
+  { en: 'Web and cloud', es: 'Web y nube', items: 'Vercel, Cloudflare (Wrangler), Netlify, AWS CLI v2, OCI CLI, Google Cloud CLI' },
+  { en: 'Development', es: 'Desarrollo', items: 'Node.js, npm, npx, Flutter, Dart, Unity CLI' },
+  { en: 'Android', es: 'Android', items: 'Java JDK, Android SDK, Gradle, ADB, Google Play' },
+];
+
+export const scenarios = [
+  {
+    url: docs.deploy,
+    title: { en: 'Deploy to a connected host', es: 'Despliega tu web en el hosting que elijas' },
+    en: 'Verify the account and site I connected in Luchtar. Run the tests and deploy a preview. Send me the link and wait for my approval before going live.',
+    es: 'Verifica la cuenta y el sitio que conecté en Luchtar. Ejecuta las pruebas y despliega una vista previa. Pásame el enlace y espera mi autorización para publicar en producción.',
+  },
+  {
+    url: docs.play,
+    title: { en: 'Test your game with your team on Google Play', es: 'Lleva tu juego a pruebas internas de Google Play' },
+    en: 'Create a game with Flutter and Flame or build my existing game with Unity CLI. Generate a signed AAB and help me connect Play Console. Wait for my approval before uploading it to Google Play for internal testing.',
+    es: 'Crea un juego con Flutter y Flame o compila el que ya tengo con Unity CLI. Genera un AAB firmado y ayúdame a conectar Play Console. Con mi autorización, súbelo a pruebas internas de Google Play.',
+  },
+  {
+    url: docs.android,
+    title: { en: 'Catch visual bugs in apps and games', es: 'Detecta errores visuales en apps y videojuegos' },
+    en: 'Start assisted testing on Android with Luchtar QA and Local Bridge. I’ll use the app or play a level. Compare the video with the logs and show me where text gets cut off or buttons overlap.',
+    es: 'Inicia el QA asistido de Luchtar en Android con Local Bridge. Yo usaré la app o jugaré un nivel. Compara el vídeo con los registros y señala los textos cortados o los botones superpuestos.',
+  },
+];
 
 export const content = {
   en: {
-    title: 'Luchtar by CodeFusion | Your engineering stack. Powered by ChatGPT.',
-    description: 'Set up your own WSL2 engineering environment. Connect native tools and execute versioned workflows with evidence through Local Bridge.',
+    description: 'Luchtar sets up Ubuntu on Windows. Open Codex CLI from the menu or connect ChatGPT in your browser. Both can use your tools and recall project decisions.',
     skip: 'Skip to content',
-    nav: ['Overview', 'Quickstart', 'Integrations'],
+    nav: ['Examples', 'Get started', 'Tools'],
     language: 'Language',
-    category: 'The open-source engineering layer for ChatGPT.',
-    headline: ['Your engineering stack.', 'Powered by ChatGPT.'],
-    tagline: 'Your agents. On your rails.',
-    start: 'Get started',
-    overview: 'Explore the setup',
-    architecture: 'Execution paths',
-    local: 'Local execution',
-    remote: 'Independent remote path',
-    browser: 'ChatGPT',
-    tui: 'Admin TUI',
-    runtime: 'Your WSL2 environment',
-    codex: 'Codex CLI · optional',
-    localNote: 'The TUI configures tools. Authenticated Local Bridge runs authorized commands as your WSL user.',
-    remoteNote: 'ChatGPT can work on GitHub through the connector with native permissions, even when Local Bridge is disconnected.',
-    productArchitecture: 'Luchtar · five components',
-    components: ['Project OS · engineering methodology', 'Local Bridge MCP', 'Administrative TUI', 'Native tools', 'WSL2 setup guide'],
-    benefitsTitle: 'Bring your own engineering environment',
-    benefits: [
-      { title: 'Administrative TUI', text: 'Set up tools in a dedicated WSL2 environment, check their status and follow local Jobs from the terminal.' },
-      { title: 'Authenticated Local Bridge', text: 'Run authorized work from ChatGPT in your WSL terminal and retain Job evidence locally.' },
-      { title: 'Native tools', text: 'Use official connectors and CLIs with the accounts and permissions you configure.' },
-      { title: 'Project OS methodology', text: 'Luchtar’s versioned engineering methodology ties work to issues, branches, reviews and checks, with evidence traceable to a Git revision.' },
-    ],
-    quickstart: 'Get started on WSL2',
-    steps: [
-      { title: 'Prepare Windows', text: 'Use 64-bit PowerShell on a Windows host with WSL2 and virtualization support. Luchtar prepares a dedicated Ubuntu 24.04 environment with a non-privileged operator.' },
-      { title: 'Register the official command', text: 'Open PowerShell in an empty folder and run this command. Confirm registration.' },
-      { title: 'Install or open Luchtar', text: 'Run the command below in PowerShell. Review the WSL changes, then use the TUI for diagnostics and updates. On later launches you can accept or skip a verified update. Run luchtar again after success. Local Bridge is optional.' },
-    ],
-    installDocs: 'Official installation guide',
-    bridgeDocs: 'Local Bridge docs',
-    integrations: 'Integrations and toolchains',
-    integrationIntro: 'Configure the tools you need in the TUI. Access and availability depend on each provider and account.',
-    integrationGroups: [
-      { title: 'Source and agents', text: 'Git · GitHub · Codex CLI (optional)' },
-      { title: 'Secrets and hosting', text: 'Infisical · Vercel · Cloudflare (Wrangler) · Netlify · Firebase Hosting' },
-      { title: 'Data and delivery', text: 'Supabase · Resend · Google Drive · AWS CLI v2 · OCI CLI · Google Cloud CLI' },
-      { title: 'Toolchains', text: 'Node.js / npm / npx · Flutter / Dart · JDK · Android SDK / ADB / Gradle' },
-    ],
-    netlify: 'Netlify supports native OAuth; an existing PAT reference in Infisical is an optional separate path via Universal Auth.',
-    deploymentDocs: 'Web deployment docs',
-    control: { title: 'Control stays with your accounts', text: 'Local commands run with your WSL user permissions. Connected services apply their own access controls, limits and quotas. Review the scope before authorizing work.' },
-    footerLinks: ['Product docs', 'Releases', 'Support', 'Private vulnerability reporting', 'Privacy', 'Apache-2.0', 'Trademark policy'],
+    category: 'Windows + WSL2  /  Open source',
+    headline: ['Develop, test and build', 'in parallel'],
+    start: 'Install Luchtar',
+    overview: 'See examples',
+    note: 'Start with Codex from PowerShell. You won’t need a tunnel.',
+    sample: 'Example',
+    monitor: 'Track up to seven independent tasks at once with Local Bridge. Each has its own status and output.',
+    task: 'Run the store tests while you build the mobile app. Don’t publish anything.',
+    rows: ['Store tests', 'Mobile build'],
+    jobs: 'How Job Monitor works',
+    examples: 'What can I ask the agent to do?',
+    intro: 'Ask for a specific result and say what needs your approval.',
+    method: 'Project OS methodology',
+    memory: 'Smart project memory',
+    recall: 'Ask Codex to save why your API uses UTC. Later, ask ChatGPT about dates in the mobile app. It can find that decision and related notes across repositories in the same project.',
+    skills: 'Automatic skill selection',
+    selection: 'Ask “How do I share a Drive file through Gmail?” The agent gets the installed recipe and its required guides in one request. It reads the shared Workspace guide only once.',
+    first: 'Try your first task',
+    quickstart: 'Get started in PowerShell',
+    requirements: 'You need Windows with WSL2 support, virtualization enabled, 64-bit PowerShell and internet access. Ubuntu does not automatically mount Windows drives or run Windows programs by default.',
+    guide: 'Full guide (ES)',
+    clipboard: { copy: 'Copy', success: 'Copied', manual: 'Select and copy the command manually' },
+    register: 'Register the command once',
+    install: 'Open PowerShell in a new, empty private folder. This downloads and runs the official unsigned installer. Follow your device policy.',
+    launch: 'Open Luchtar',
+    review: 'When you see “Comando registrado”, run this command. Review the setup plan before confirming. Use the same command next time.',
+    choose: 'Choose how to work',
+    codex: 'Choose “Abrir Codex”, select a folder and sign in if prompted. Register your repository under “Proyectos” to use project memory without Local Bridge.',
+    bridge: 'Set up Local Bridge with WorkOS and an OpenAI tunnel. Add the project reference to your private ChatGPT project instructions to share saved decisions with Codex.',
+    integrations: 'Choose and connect tools for your projects',
+    catalog: 'Choose from 306 official guides across 16 integrations. Select one or more in the menu and review any missing dependencies before confirming. Installing guides grants no account access.',
+    tools: 'Explore tools and guides by provider',
+    control: 'Connecting ChatGPT lets the agent use files, internet access and signed-in accounts in the isolated Ubuntu environment Luchtar sets up. Access continues even if you close the menu. You can revoke it from the console.',
+    help: 'Troubleshooting',
+    recovery: 'Updates and recovery',
+    footerLinks: ['User guide (ES)', 'Releases', 'Support', 'Report a vulnerability', 'Privacy', 'Apache-2.0', 'Trademark policy'],
     independence: 'Luchtar is an independent CodeFusion project. OpenAI does not sponsor or endorse it.',
     licensing: 'Apache-2.0 covers the software. Brand identities are governed separately.',
   },
   es: {
-    title: 'Luchtar by CodeFusion | Tu entorno de ingeniería. Impulsado por ChatGPT.',
-    description: 'Configura tu propio entorno de ingeniería en WSL2. Conecta herramientas nativas y ejecuta flujos de trabajo versionados con evidencia a través de Local Bridge.',
+    description: 'Luchtar prepara Ubuntu en Windows. Abre Codex CLI desde el menú o conecta ChatGPT desde el navegador. Ambos pueden usar tus herramientas y recordar las decisiones del proyecto.',
     skip: 'Saltar al contenido',
-    nav: ['Descripción', 'Inicio rápido', 'Integraciones'],
+    nav: ['Ejemplos', 'Cómo empezar', 'Herramientas'],
     language: 'Idioma',
-    category: 'La capa de ingeniería de código abierto para ChatGPT.',
-    headline: ['Tu entorno de ingeniería.', 'Impulsado por ChatGPT.'],
-    tagline: 'Tus agentes. En tus carriles.',
-    start: 'Empezar',
-    overview: 'Ver cómo funciona',
-    architecture: 'Vías de ejecución',
-    local: 'Ejecución local',
-    remote: 'Vía remota independiente',
-    browser: 'ChatGPT',
-    tui: 'TUI administrativa',
-    runtime: 'Tu entorno WSL2',
-    codex: 'Codex CLI · opcional',
-    localNote: 'La TUI configura las herramientas. Local Bridge autentica la conexión y ejecuta los comandos autorizados con tu usuario de WSL.',
-    remoteNote: 'ChatGPT puede trabajar en GitHub mediante el conector con permisos nativos, incluso con Local Bridge desconectado.',
-    productArchitecture: 'Luchtar · cinco componentes',
-    components: ['Project OS · metodología de ingeniería', 'Local Bridge MCP', 'TUI administrativa', 'Herramientas nativas', 'Guía de preparación WSL2'],
-    benefitsTitle: 'Usa tu propio entorno de ingeniería',
-    benefits: [
-      { title: 'TUI administrativa', text: 'Configura herramientas en un entorno WSL2 dedicado, comprueba su estado y sigue los Jobs locales desde el terminal.' },
-      { title: 'Local Bridge autenticado', text: 'Ejecuta trabajo autorizado desde ChatGPT en tu terminal WSL y conserva localmente la evidencia de los Jobs.' },
-      { title: 'Herramientas nativas', text: 'Usa conectores y CLI oficiales con las cuentas y los permisos que configures.' },
-      { title: 'Metodología Project OS', text: 'La metodología de ingeniería versionada de Luchtar vincula el trabajo a issues, ramas, revisiones y comprobaciones, con evidencia rastreable hasta una revisión de Git.' },
-    ],
-    quickstart: 'Empieza con WSL2',
-    steps: [
-      { title: 'Prepara Windows', text: 'Usa PowerShell de 64 bits en un equipo Windows compatible con WSL2 y virtualización. Luchtar prepara un entorno Ubuntu 24.04 dedicado con un operador sin privilegios.' },
-      { title: 'Registra el comando oficial', text: 'Abre PowerShell en una carpeta vacía y ejecuta este comando. Confirma el registro.' },
-      { title: 'Instala o abre Luchtar', text: 'Ejecuta el comando indicado en PowerShell. Revisa los cambios de WSL y usa la TUI para diagnóstico y actualización. En los siguientes inicios puedes aceptar u omitir una actualización verificada. Tras el éxito, repite luchtar. Local Bridge es opcional.' },
-    ],
-    installDocs: 'Guía oficial de instalación',
-    bridgeDocs: 'Documentación de Local Bridge',
-    integrations: 'Integraciones y toolchains',
-    integrationIntro: 'Configura en la TUI las herramientas que necesites. El acceso y la disponibilidad dependen de cada proveedor y cuenta.',
-    integrationGroups: [
-      { title: 'Código y agentes', text: 'Git · GitHub · Codex CLI (opcional)' },
-      { title: 'Secretos y hosting', text: 'Infisical · Vercel · Cloudflare (Wrangler) · Netlify · Firebase Hosting' },
-      { title: 'Datos y entrega', text: 'Supabase · Resend · Google Drive · AWS CLI v2 · OCI CLI · Google Cloud CLI' },
-      { title: 'Toolchains', text: 'Node.js / npm / npx · Flutter / Dart · JDK · Android SDK / ADB / Gradle' },
-    ],
-    netlify: 'Netlify admite OAuth nativo; una referencia PAT existente en Infisical es una ruta opcional separada mediante Universal Auth.',
-    deploymentDocs: 'Documentación de despliegue web',
-    control: { title: 'El control sigue en tus cuentas', text: 'Los comandos locales se ejecutan con los permisos de tu usuario de WSL. Cada servicio conectado aplica sus propios controles de acceso, límites y cuotas. Revisa el alcance antes de autorizar el trabajo.' },
-    footerLinks: ['Documentación del producto', 'Releases', 'Soporte', 'Reporte privado de vulnerabilidades', 'Privacidad', 'Apache-2.0', 'Política de marca'],
+    category: 'Windows + WSL2  /  Código abierto',
+    headline: ['Desarrolla, prueba y compila', 'en paralelo'],
+    start: 'Instalar Luchtar',
+    overview: 'Ver ejemplos',
+    note: 'Empieza con Codex desde PowerShell sin configurar un túnel.',
+    sample: 'Ejemplo',
+    monitor: 'Con Local Bridge puedes seguir hasta siete tareas independientes a la vez. Cada una tiene su propio estado y resultado.',
+    task: 'Ejecuta las pruebas de la tienda mientras compilas la app móvil. No publiques nada.',
+    rows: ['Pruebas de la tienda', 'Compilación móvil'],
+    jobs: 'Cómo funciona Job Monitor',
+    examples: '¿Qué puedo pedirle al agente?',
+    intro: 'Pide un resultado concreto e indica qué pasos necesitan tu autorización.',
+    method: 'Metodología Project OS',
+    memory: 'Memoria inteligente',
+    recall: 'Pide a Codex que guarde por qué tu API usa fechas en UTC. Al trabajar en la app, pregúntale a ChatGPT por las fechas. Puede recuperar esa decisión y las notas relacionadas de otros repositorios del mismo proyecto.',
+    skills: 'Selección automática de skills',
+    selection: 'Pregunta «¿Cómo comparto un archivo de Drive por Gmail?». El agente obtiene la receta instalada y sus dependencias obligatorias en una sola consulta. Lee la guía común de Workspace una sola vez.',
+    first: 'Prueba tu primera tarea',
+    quickstart: 'Empieza en PowerShell',
+    requirements: 'Necesitas Windows compatible con WSL2, virtualización activa, PowerShell de 64 bits e Internet. Por defecto, Ubuntu no monta las unidades de Windows ni ejecuta sus programas directamente.',
+    guide: 'Guía completa',
+    clipboard: { copy: 'Copiar', success: 'Copiado', manual: 'Selecciona el comando y cópialo a mano' },
+    register: 'Registra el comando una vez',
+    install: 'Abre PowerShell en una carpeta privada nueva y vacía. Este comando descarga y ejecuta el instalador oficial, que aún no está firmado. Respeta la política de tu equipo.',
+    launch: 'Abre Luchtar',
+    review: 'Cuando aparezca «Comando registrado», ejecuta este comando. Revisa el plan antes de confirmar. Para volver a abrir Luchtar, usa el mismo comando.',
+    choose: 'Elige cómo trabajar',
+    codex: 'Elige «Abrir Codex», selecciona una carpeta e inicia sesión si te lo pide. Registra tu repositorio en «Proyectos» para usar la memoria sin Local Bridge.',
+    bridge: 'Configura Local Bridge con WorkOS y un túnel de OpenAI. Añade la referencia a las instrucciones privadas del proyecto en ChatGPT para compartir las decisiones guardadas con Codex.',
+    integrations: 'Elige y conecta las herramientas para tus proyectos',
+    catalog: 'Elige entre 306 guías oficiales de 16 integraciones. Marca una o varias en la consola y revisa las dependencias que falten antes de confirmar. Instalar guías no da acceso a tus cuentas.',
+    tools: 'Ver herramientas y guías por proveedor',
+    control: 'Al conectar ChatGPT, permites que el agente use los archivos, la conexión a Internet y las cuentas abiertas en el entorno aislado de Ubuntu que prepara Luchtar. El acceso continúa, aunque cierres el menú. Puedes retirarlo desde la consola.',
+    help: 'Resolver problemas',
+    recovery: 'Actualizar y recuperar',
+    footerLinks: ['Guía de uso', 'Versiones', 'Soporte', 'Informar de una vulnerabilidad', 'Privacidad', 'Apache-2.0', 'Política de marca'],
     independence: 'Luchtar es un proyecto independiente de CodeFusion. OpenAI no lo patrocina ni lo avala.',
-    licensing: 'Apache-2.0 cubre el software. Las identidades de marca se rigen por separado.',
+    licensing: 'Apache-2.0 cubre el software. Las marcas se rigen por sus propias condiciones.',
   },
-} satisfies Record<Language, Content>;
+} as const;

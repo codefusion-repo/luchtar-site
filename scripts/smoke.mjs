@@ -13,9 +13,14 @@ assert.ok(netlify.includes(`[[redirects]]
   to = "${raw}"
   status = 302`));
 await assert.rejects(read('luchtar-install.ps1'), { code: 'ENOENT' });
+const project = 'https://github.com/codefusion-repo/project-os-v3';
+const guide = process.argv[2] && await readFile(process.argv[2], 'utf8');
+const headings = new Set(guide?.match(/^#{2,4} .+$/gm)?.map(line =>
+  line.replace(/^#+ /, '').toLowerCase().replaceAll(' ', '-')));
+let baseline;
 const pages = [
-  ['index.html', 'en', '/', 'Your engineering stack.'],
-  ['es/index.html', 'es', '/es/', 'Tu entorno de ingeniería.'],
+  ['index.html', 'en', '/', 'Develop, test and build in parallel'],
+  ['es/index.html', 'es', '/es/', 'Desarrolla, prueba y compila en paralelo'],
   ['404.html', 'en', '/404.html', 'Page not found'],
 ];
 
@@ -23,7 +28,7 @@ for (const [file, lang, path, heading] of pages) {
   const html = await read(file);
   assert.ok(html.includes(`<html lang="${lang}">`), file);
   assert.ok(html.includes(heading), file);
-  assert.doesNotMatch(html, /<script\b/, file);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc="(?:https?:)?\/\//i, file);
 
   for (const [, target] of html.matchAll(/\b(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
     const url = new URL(target, new URL(path, origin));
@@ -36,6 +41,7 @@ for (const [file, lang, path, heading] of pages) {
   }
 
   if (file === '404.html') {
+    assert.doesNotMatch(html, /<script\b/, file);
     assert.ok(html.includes('name="robots" content="noindex"'));
     continue;
   }
@@ -44,22 +50,61 @@ for (const [file, lang, path, heading] of pages) {
   for (const [alternate, url] of [['en', '/'], ['es', '/es/'], ['x-default', '/']]) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
-  assert.ok(html.includes('project-os-v3#instalar-y-actualizar'), file);
-  assert.ok(html.includes('project-os-v3/blob/main/local-bridge/README.md'), file);
+  assert.ok(html.includes(`<title>${heading}</title>`));
+  const headingsOnPage = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)];
+  assert.deepEqual(headingsOnPage.map(m => m[1].replace(/<[^>]*>/g, '')), [heading]);
+  const examples = [...html.matchAll(/<article>([\s\S]+?)<\/article>/g)].map(m => m[1]);
+  assert.equal(examples.length, 3, file);
+  assert.ok(examples[0].includes(project + '#desplegar-una-web'));
+  assert.match(examples[0], lang === 'es' ? /vista previa.*autorización.*producción/ : /preview.*approval.*live/);
+  assert.ok(examples[1].includes(project + '#pruebas-internas-en-google-play'));
+  assert.match(examples[1], /Flame.*Unity CLI.*AAB.*Play Console/);
+  assert.match(examples[1], lang === 'es' ? /autorización.*pruebas internas/ : /approval.*internal testing/);
+  assert.match(examples[2], /Luchtar.*Local Bridge.*v[ií]deo.*(logs|registros)/);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
-  assert.ok(html.includes('<pre><code>luchtar</code></pre>'), file);
-  assert.ok(html.includes('<pre><code>curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer
-    + '; if ($LASTEXITCODE -eq 0) { .\\luchtar-install.ps1 }</code></pre>'), file);
-  for (const term of ['PowerShell', lang === 'en' ? 'Confirm registration.' : 'Confirma el registro.',
-                      lang === 'en' ? 'diagnostics and updates' : 'diagnóstico y actualización']) {
+  assert.ok(html.includes('project-os-v3/blob/main/PROJECT_OS.md'), file);
+  assert.doesNotMatch(html, /Invoke-Expression|\biex\b/i, file);
+  const buttons = [...html.matchAll(/<button\b[^>]*data-success="([^"]+)"[^>]*data-manual="[^"]+"/g)];
+  assert.deepEqual(buttons.map(m => m[1]), Array(2).fill(lang === 'es' ? 'Copiado' : 'Copied'));
+  assert.ok(html.includes('<script type="module"'), file);
+  const commands = [...html.matchAll(/<pre><code>(.*?)<\/code><\/pre>/gs)].map(m => m[1]);
+  assert.deepEqual(commands, [
+    String.raw`curl.exe -fsSL -o luchtar-install.ps1 ${origin}${installer}; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`,
+    'luchtar',
+  ]);
+  assert.doesNotMatch(html, /fallo en tu equipo|bug on your own machine|Deja todo en local|Keep both local/i, file);
+  const hero = html.match(/<section class="hero"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(hero?.includes('Ubuntu') && hero.includes('ChatGPT'), file);
+  assert.ok(hero.includes('Codex') && html.includes('Abrir Codex'), file);
+  assert.ok(hero.includes('href="#quickstart"'), file);
+  assert.ok(hero.includes('href="#overview"'), file);
+  assert.ok(html.includes(lang === 'es' ? 'Memoria inteligente' : 'Smart project memory'), file);
+  assert.ok(html.includes(lang === 'es' ? 'Selección automática de skills' : 'Automatic skill selection'), file);
+  const shared = html.match(/<dl class="wrap shared">([\s\S]+?)<\/dl>/)?.[1];
+  assert.ok(shared, file);
+  assert.match(shared, /Drive.*Gmail.*Workspace/s);
+  assert.match(shared, lang === 'es' ? /dependencias obligatorias.*una sola consulta/ : /required guides.*one request/);
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
+  const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
+  baseline ??= sections;
+  assert.deepEqual(sections, baseline, 'Both languages must reach the same guide sections');
+  for (const anchor of ['instalar-y-actualizar', 'configuración-inicial', 'conectar-con-chatgpt', 'primera-tarea',
+                        'empezar-con-codex-cli', 'proyectos-y-memoria', 'guías-oficiales', 'job-monitor', 'qa-android-asistido']) {
+    assert.ok(sections.has(anchor), anchor);
+  }
+  if (guide !== undefined) {
+    const catalog = guide.split('### Guías oficiales')[1].split('\n### ')[0];
+    const counts = [...catalog.matchAll(/^\| [^|]+ \| (\d+) \|/gm)].map(row => Number(row[1]));
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    assert.ok(html.includes(lang === 'es' ? `${total} guías oficiales de ${counts.length} integraciones`
+      : `${total} official guides across ${counts.length} integrations`), file);
+    for (const anchor of sections) assert.ok(headings.has(anchor), 'Missing guide section: ' + anchor);
+    for (const command of commands) assert.ok(guide.includes('\n' + command + '\n'));
+  }
+  for (const term of ['PowerShell', 'WorkOS', 'Job Monitor', 'Local Bridge', 'Android',
+                      lang === 'en' ? 'Windows drives' : 'unidades de Windows']) {
     assert.ok(html.includes(term), file);
   }
-  assert.doesNotMatch(html, /Bypass|Unblock-File|Invoke-Expression|\biex\b/i, file);
-  assert.doesNotMatch(html, /<pre><code>project-os-v3<\/code><\/pre>/, file);
-  assert.ok(html.includes(lang === 'en' ? 'Project OS · engineering methodology' : 'Project OS · metodología de ingeniería'), file);
-  assert.ok(html.includes(lang === 'en' ? 'WSL2 setup guide' : 'Guía de preparación WSL2'), file);
-
-  assert.ok(html.includes(lang === 'en' ? 'Powered by ChatGPT.' : 'Impulsado por ChatGPT.'), file);
 }
 
 const sitemap = await read('sitemap.xml');
@@ -83,4 +128,4 @@ for (const file of ['space-grotesk', 'ibm-plex-mono']) {
   assert.match(await read(`licenses/${file}.txt`), /SIL OPEN FONT LICENSE/i);
 }
 
-console.log('Smoke passed: EN, ES, registration and redirect, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');
+console.log('Smoke passed: EN, ES, guide parity, scenarios and redirect, 404, internal links, metadata, sitemap, robots, V6 assets and font notices.');
