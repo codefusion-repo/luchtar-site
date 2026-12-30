@@ -174,7 +174,6 @@ blockquote {
 
 dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }
 
-.steps .control { margin-block: 1rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--lime); font-size: .95rem; color: #ced6df; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 2rem; font-size: .9rem; }
 .footer-inner .footer-brand { display: flex; align-items: center; gap: .5rem; color: var(--white); font-weight: 700; margin-top: 0; }
 .footer-links { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: .5rem 1rem; overflow-wrap: anywhere; }
