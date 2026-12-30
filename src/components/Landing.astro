@@ -40,6 +40,17 @@ const commands = [
     </div>
   </section>
 
+  <dl class="wrap shared">
+    <div>
+      <dt><a href={docs.memory}>{copy.memory} <span aria-hidden="true">↗</span></a></dt>
+      <dd>{copy.recall}</dd>
+    </div>
+    <div>
+      <dt><a href={docs.skills}>{copy.skills} <span aria-hidden="true">↗</span></a></dt>
+      <dd>{copy.selection}</dd>
+    </div>
+  </dl>
+
   <section class="wrap section" id="overview" aria-labelledby="examples-title">
     <h2 id="examples-title">{copy.examples}</h2>
     <p class="section-intro">{copy.intro}</p>
@@ -51,7 +62,6 @@ const commands = [
         </article>
       ))}
     </div>
-    <a href={docs.memory}>{copy.memory} <span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="section-band" id="quickstart" aria-labelledby="start-title">
@@ -86,8 +96,10 @@ const commands = [
         ))}
         <li>
           <h3><a href={docs.setup}>{copy.choose}</a></h3>
-          <p><a href={docs.first}>Codex</a> · {copy.codex}</p>
+          <p><a href={docs.codex}>Codex CLI</a> · {copy.codex}</p>
           <p><a href={docs.bridge}>ChatGPT</a> · {copy.bridge}</p>
+          <p class="control">{copy.control}</p>
+          <p><a href={docs.first}>{copy.first} <span aria-hidden="true">↗</span></a></p>
         </li>
       </ol>
     </div>
@@ -100,7 +112,6 @@ const commands = [
         <div><dt>{group[lang]}</dt><dd>{group.items}</dd></div>
       ))}
     </dl>
-    <p class="control">{copy.control}</p>
     <div class="quick-links">
       <a href={docs.tools}>{copy.tools}</a>
       <a href={docs.methodology}>{copy.method}</a>

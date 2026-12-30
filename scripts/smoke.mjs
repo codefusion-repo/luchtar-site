@@ -19,8 +19,8 @@ const headings = new Set(guide?.match(/^#{2,4} .+$/gm)?.map(line =>
   line.replace(/^#+ /, '').toLowerCase().replaceAll(' ', '-')));
 let baseline;
 const pages = [
-  ['index.html', 'en', '/', 'Develop, test and build in parallel with Luchtar'],
-  ['es/index.html', 'es', '/es/', 'Desarrolla, prueba y compila en paralelo con Luchtar'],
+  ['index.html', 'en', '/', 'Develop, test and build in parallel'],
+  ['es/index.html', 'es', '/es/', 'Desarrolla, prueba y compila en paralelo'],
   ['404.html', 'en', '/404.html', 'Page not found'],
 ];
 
@@ -78,12 +78,14 @@ for (const [file, lang, path, heading] of pages) {
   assert.ok(hero.includes('Codex') && html.includes('Abrir Codex'), file);
   assert.ok(hero.includes('href="#quickstart"'), file);
   assert.ok(hero.includes('href="#overview"'), file);
+  assert.ok(html.includes(lang === 'es' ? 'Memoria inteligente' : 'Smart project memory'), file);
+  assert.ok(html.includes(lang === 'es' ? 'Selección automática de skills' : 'Automatic skill selection'), file);
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
   const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
   baseline ??= sections;
   assert.deepEqual(sections, baseline, 'Both languages must reach the same guide sections');
   for (const anchor of ['instalar-y-actualizar', 'configuración-inicial', 'conectar-con-chatgpt', 'primera-tarea',
-                        'proyectos-y-memoria', 'job-monitor', 'qa-android-asistido']) {
+                        'empezar-con-codex-cli', 'proyectos-y-memoria', 'guías-oficiales', 'job-monitor', 'qa-android-asistido']) {
     assert.ok(sections.has(anchor), anchor);
   }
   if (guide !== undefined) {

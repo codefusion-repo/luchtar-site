@@ -130,7 +130,14 @@ blockquote {
 .integration-grid div { border-top: 1px solid var(--line); padding-top: .85rem; }
 .steps p, .section-intro, .footer-inner p { color: var(--steel); margin-top: .55rem; }
 .section-band { background: var(--slate); border-block: 1px solid var(--line); }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
+.split, .shared { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
+.shared {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.shared dt { font-family: inherit; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; }
+.shared dd { max-width: 55ch; color: #ced6df; }
 .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.3rem; }
 .steps { min-width: 0; margin: 0; padding-inline-start: 1.7rem; }
 .steps li { padding-inline-start: .35rem; }
@@ -167,7 +174,7 @@ blockquote {
 
 dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }
 
-.control { margin-top: 2rem; padding: .9rem 1rem; border-inline-start: 2px solid var(--lime); background: var(--slate); }
+.steps .control { margin-block: 1rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--lime); font-size: .95rem; color: #ced6df; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 2rem; font-size: .9rem; }
 .footer-inner .footer-brand { display: flex; align-items: center; gap: .5rem; color: var(--white); font-weight: 700; margin-top: 0; }
 .footer-links { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: .5rem 1rem; overflow-wrap: anywhere; }
@@ -183,7 +190,7 @@ dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }
   .header-inner { flex-wrap: wrap; padding-block: .5rem .75rem; gap: .45rem .65rem; }
   .brand { flex-basis: 8.5rem; }
   .section-nav { order: 1; width: 100%; flex-wrap: wrap; padding-left: .28rem; }
-  .split { grid-template-columns: minmax(0, 1fr); }
+  .split, .shared { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { flex-direction: column; }
   .section-nav a { padding-block: .4rem; }
   .hero .actions { margin-top: 1.2rem; }
