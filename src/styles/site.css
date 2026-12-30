@@ -19,7 +19,7 @@ body { line-height: 1.55; }
 h1, h2, h3 { line-height: 1.12; }
 a { color: var(--cyan); text-underline-offset: .2em; }
 a:hover { color: var(--lime); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
 
@@ -122,31 +122,12 @@ blockquote {
 .monitor li:last-child strong { color: var(--cyan); }
 .monitor small { margin-inline-start: auto; color: var(--steel); }
 .monitor > a { display: block; width: fit-content; max-width: calc(100% - 2rem); }
-.scenarios details { border-top: 1px solid var(--line); }
-.scenarios details[open] { padding-block-end: 1rem; }
-.scenarios details:last-child { border-bottom: 1px solid var(--line); }
-summary {
-  cursor: pointer;
-  padding-block: 1rem;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 650;
-}
-summary::marker { color: var(--lime); }
-summary:hover { color: var(--cyan); }
-.scenarios blockquote { margin-top: 0; }
-.scenarios h3 { font-size: 1rem; }
-.scenarios p { margin: .4rem 0 .9rem; color: var(--steel); }
+.scenarios blockquote { border-color: var(--lime); font-size: 1.05rem; }
+.scenarios h3 { line-height: 1.4; }
 .section { padding-block: clamp(2.75rem, 6vw, 5.5rem); }
 .section h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.045em; }
-.integration-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 1.5rem; gap: 1rem; }
-.integration-grid div {
-  min-width: 0;
-  background: var(--slate);
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  padding: 1.15rem;
-}
-
+.scenarios, .integration-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; gap: 1rem; }
+.integration-grid div { border-top: 1px solid var(--line); padding-top: .85rem; }
 .steps p, .section-intro, .footer-inner p { color: var(--steel); margin-top: .55rem; }
 .section-band { background: var(--slate); border-block: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
@@ -166,6 +147,7 @@ dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }
 
 @media (max-width: 58rem) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .scenarios { grid-template-columns: 1fr; gap: .5rem; }
   .integration-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 43rem) {

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { content, docs, tools, type Language } from '../site';
+import { content, docs, scenarios, tools, type Language } from '../site';
 
 interface Props {
   lang: Language;
@@ -35,22 +35,18 @@ const copy = content[lang];
     </div>
   </section>
 
-  <section class="wrap section split" id="overview" aria-labelledby="examples-title">
-    <div>
-      <h2 id="examples-title">{copy.examples}</h2>
-      <p class="section-intro">{copy.intro}</p>
-    </div>
+  <section class="wrap section" id="overview" aria-labelledby="examples-title">
+    <h2 id="examples-title">{copy.examples}</h2>
+    <p class="section-intro">{copy.intro} <a href={docs.methodology}>Project OS</a> {copy.method}</p>
     <div class="scenarios">
-      {copy.scenarios.map(({ title, ask, result, link, url }, index) => (
-        <details open={index === 0}>
-          <summary>{title}</summary>
-          <blockquote>{ask}</blockquote>
-          <h3>{copy.check}</h3>
-          <p>{result}</p>
-          <a href={url}>{link} <span aria-hidden="true">↗</span></a>
-        </details>
+      {scenarios.map(example => (
+        <article>
+          <h3><a href={example.url}>{example.title[lang]}</a></h3>
+          <blockquote>{example[lang]}</blockquote>
+        </article>
       ))}
     </div>
+    <a href={docs.memory}>{copy.memory} <span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="section-band" id="quickstart" aria-labelledby="start-title">
@@ -76,12 +72,11 @@ const copy = content[lang];
   <section class="wrap section" id="integrations" aria-labelledby="tools-title">
     <h2 id="tools-title">{copy.integrations}</h2>
     <dl class="integration-grid">
-      {copy.groups.map((title, i) => (
-        <div><dt>{title}</dt><dd>{tools[i]}</dd></div>
+      {tools.map(group => (
+        <div><dt>{group[lang]}</dt><dd>{group.items}</dd></div>
       ))}
     </dl>
     <p class="control">{copy.control}</p>
-    <p class="section-intro"><a href={docs.methodology}>{copy.method}</a></p>
     <div class="quick-links">
       <a href={docs.tools}>{copy.tools}</a>
       <a href={docs.recovery}>{copy.recovery}</a>

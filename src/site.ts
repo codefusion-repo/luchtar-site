@@ -10,6 +10,7 @@ export const docs = {
   first: `${project}#primera-tarea`,
   memory: `${project}#proyectos-y-memoria`,
   jobs: `${project}#job-monitor`,
+  play: `${project}#pruebas-internas-en-google-play`,
   android: `${project}#qa-android-asistido`,
   tools: `${project}#integraciones-y-herramientas`,
   recovery: `${project}#actualización-y-recuperación`,
@@ -23,55 +24,34 @@ export const docs = {
   trademarks: `${project}/blob/main/TRADEMARKS.md`,
 };
 
-type Scenario = {
-  title: string;
-  ask: string;
-  result: string;
-  link: string;
-  url: string;
-};
-
-type Content = {
-  title: string;
-  description: string;
-  skip: string;
-  nav: [string, string, string];
-  language: string;
-  category: string;
-  headline: [string, string];
-  start: string;
-  overview: string;
-  sample: string;
-  monitor: string;
-  jobs: string;
-  rows: [string, string];
-  note: string;
-  task: string;
-  check: string;
-  examples: string;
-  intro: string;
-  scenarios: Scenario[];
-  quickstart: string;
-  requirements: string;
-  guide: string;
-  steps: { title: string; text: string; url: string }[];
-  integrations: string;
-  groups: [string, string, string, string];
-  tools: string;
-  control: string;
-  method: string;
-  help: string;
-  recovery: string;
-  footerLinks: [string, string, string, string, string, string, string];
-  independence: string;
-  licensing: string;
-};
-
 export const tools = [
-  'Git, GitHub, Codex CLI',
-  'Node.js, Flutter, Unity CLI, Android SDK',
-  'Supabase, Firebase, Infisical, Sentry',
-  'Vercel, Cloudflare, Netlify, AWS',
+  { en: 'Code and agents', es: 'Código y agentes', items: 'Git, GitHub CLI, Codex CLI, Local Bridge' },
+  { en: 'Data and services', es: 'Datos y servicios', items: 'Supabase, Firebase, Infisical, Sentry' },
+  { en: 'Files and email', es: 'Archivos y correo', items: 'Google Drive, Resend' },
+  { en: 'Web and cloud', es: 'Web y nube', items: 'Vercel, Cloudflare (Wrangler), Netlify, AWS CLI v2, OCI CLI, Google Cloud CLI' },
+  { en: 'Development', es: 'Desarrollo', items: 'Node.js, npm, npx, Flutter, Dart, Unity CLI' },
+  { en: 'Android', es: 'Android', items: 'Java JDK, Android SDK, Gradle, ADB, Google Play' },
+];
+
+export const scenarios = [
+  {
+    url: docs.first,
+    title: { en: 'Build a booking app', es: 'Crea una app de reservas' },
+    en: 'Create an Android app with Flutter and Supabase. Prevent double bookings, test two requests for the same slot and give me an APK to try.',
+    es: 'Crea una app Android con Flutter y Supabase. Evita las reservas duplicadas, verifica qué pasa si dos personas eligen la misma hora y entrégame un APK de prueba.',
+  },
+  {
+    url: docs.play,
+    title: { en: 'Upload a game to Google Play', es: 'Sube tu juego a Google Play' },
+    en: 'Create a game with Flutter and Flame or build my existing game with Unity CLI. Generate a signed AAB and help me connect Play Console. Wait for my approval before uploading it to Google Play for internal testing.',
+    es: 'Crea un juego con Flutter y Flame o compila el que ya tengo con Unity CLI. Genera un AAB firmado y ayúdame a conectar Play Console. Con mi autorización, súbelo a pruebas internas de Google Play.',
+  },
+  {
+    url: docs.android,
+    title: { en: 'Find a bug during gameplay', es: 'Detecta un fallo en tu partida' },
+    en: 'Record 30 seconds of gameplay with Luchtar QA. I sometimes lose two lives in one hit. Compare the video with the logs, pinpoint the moment and suggest a fix.',
+    es: 'Graba 30 segundos de mi partida con Luchtar QA. A veces pierdo dos vidas de un golpe. Compara el vídeo con los registros, dime cuándo ocurre y propón una solución.',
+  },
 ];
 
 export const content = {
@@ -91,45 +71,21 @@ export const content = {
     task: 'Run the store tests while you build the mobile app. Don’t publish anything.',
     rows: ['Store tests', 'Mobile build'],
     jobs: 'How Job Monitor works',
-    check: 'What to look for',
     examples: 'What can I ask the agent to do?',
-    intro: 'Connect ChatGPT through Local Bridge to try these examples in your projects. The step-by-step guide is in Spanish.',
-    scenarios: [
-      {
-        title: 'Find out why a test failed',
-        ask: 'Run the cart tests. Show me which case failed and what it expected. Leave the code unchanged.',
-        result: 'Open the job in the monitor to compare the error message and exit code with the agent’s explanation.',
-        link: 'Try your first task',
-        url: docs.first,
-      },
-      {
-        title: 'Pick up where you left off',
-        ask: 'Before changing the calendar, check which date format we agreed on for the API.',
-        result: 'With shared project memory, the agent can retrieve a decision saved for the API when you work on the app in a different repository.',
-        link: 'Set up project memory',
-        url: docs.memory,
-      },
-      {
-        title: 'Replay a bug in an Android app or game',
-        ask: 'Record 30 seconds of my game with Luchtar QA. Check the score when I restart the level.',
-        result: 'You control the app on a compatible phone or emulator. Share only that app. Review the silent recording alongside time-aligned logs to see what happened and when.',
-        link: 'Check Android requirements',
-        url: docs.android,
-      },
-    ],
+    intro: 'Connect ChatGPT through Local Bridge. The agent follows the',
+    method: 'methodology to plan, test and review changes.',
+    memory: 'Share project decisions across repositories',
     quickstart: 'Start in the terminal',
     requirements: 'You need Windows with WSL2 support, virtualization enabled, 64-bit PowerShell and internet access. Luchtar runs your project tasks inside Ubuntu. By default, Ubuntu does not mount Windows drives automatically or launch Windows programs directly.',
     guide: 'Read the guide in Spanish',
     steps: [
       { title: 'Set up Luchtar', text: 'Register the command in PowerShell. Run it to review the setup plan and open the terminal menu.', url: docs.install },
-      { title: 'Check your tools', text: 'See which tools Ubuntu can find. Check their versions and add only what your project needs.', url: docs.setup },
+      { title: 'Check your tools', text: 'Check tool versions in Ubuntu and add only what your project needs.', url: docs.setup },
       { title: 'Optional · Connect ChatGPT', text: 'Local Bridge needs a compatible workspace, an OpenAI tunnel and WorkOS. Granting access lets the agent use the files, network and sessions available to your Ubuntu user.', url: docs.bridge },
     ],
     integrations: 'Choose the tools for your project',
-    groups: ['Code', 'Build', 'Services', 'Deployment'],
     tools: 'Explore integrations',
     control: 'Closing the menu keeps Local Bridge access active. You can revoke it from the console. Results shared with ChatGPT leave your local environment.',
-    method: 'How Project OS guides planning, testing and review',
     help: 'Troubleshooting',
     recovery: 'Updates and recovery',
     footerLinks: ['User guide (ES)', 'Releases', 'Support', 'Report a vulnerability', 'Privacy', 'Apache-2.0', 'Trademark policy'],
@@ -152,49 +108,25 @@ export const content = {
     task: 'Ejecuta las pruebas de la tienda mientras compilas la app móvil. No publiques nada.',
     rows: ['Pruebas de la tienda', 'Compilación móvil'],
     jobs: 'Cómo funciona Job Monitor',
-    check: 'Qué comprobar',
     examples: '¿Qué puedo pedirle al agente?',
-    intro: 'Conecta ChatGPT mediante Local Bridge para probar estos ejemplos en tus proyectos.',
-    scenarios: [
-      {
-        title: 'Entender por qué falló una prueba',
-        ask: 'Ejecuta las pruebas del carrito. Dime qué caso falló y qué resultado se esperaba. Deja el código intacto.',
-        result: 'Abre la tarea en el monitor y compara el mensaje de error y el código de salida con la explicación del agente.',
-        link: 'Hacer la primera prueba',
-        url: docs.first,
-      },
-      {
-        title: 'Retomar una decisión sin volver a explicarla',
-        ask: 'Antes de cambiar el calendario, busca el formato de fecha que acordamos para la API.',
-        result: 'Con la memoria compartida, el agente puede recuperar una decisión guardada para la API cuando trabajas en la app desde otro repositorio del proyecto.',
-        link: 'Configurar la memoria',
-        url: docs.memory,
-      },
-      {
-        title: 'Reproducir un fallo en una app o un juego de Android',
-        ask: 'Graba 30 segundos de mi partida con Luchtar QA. Revisa el marcador cuando reinicie el nivel.',
-        result: 'Tú manejas la app en un teléfono o emulador compatible y compartes solo esa aplicación. Revisa con el agente el vídeo sin audio y los registros sincronizados para identificar qué pasó y cuándo.',
-        link: 'Ver los requisitos del QA asistido',
-        url: docs.android,
-      },
-    ],
+    intro: 'Conecta ChatGPT mediante Local Bridge. El agente usa la metodología',
+    method: 'para planificar, probar y revisar los cambios.',
+    memory: 'Comparte decisiones entre repositorios',
     quickstart: 'Empieza en la terminal',
     requirements: 'Necesitas Windows compatible con WSL2, virtualización activa, PowerShell de 64 bits e Internet. Las tareas se ejecutan en Ubuntu. Por defecto, Ubuntu no monta automáticamente las unidades de Windows ni ejecuta directamente sus programas.',
     guide: 'Leer la guía completa',
     steps: [
       { title: 'Instala Luchtar', text: 'Registra el comando en PowerShell. Ejecútalo para revisar el plan de instalación y abrir el menú de la terminal.', url: docs.install },
-      { title: 'Comprueba tus herramientas', text: 'Consulta qué herramientas encuentra Ubuntu. Verifica sus versiones y añade solo las que necesite tu proyecto.', url: docs.setup },
+      { title: 'Comprueba tus herramientas', text: 'Verifica las versiones en Ubuntu y añade solo lo que necesite tu proyecto.', url: docs.setup },
       { title: 'Opcional · Conecta ChatGPT', text: 'Local Bridge requiere un espacio de trabajo compatible, un túnel de OpenAI y WorkOS. Al conceder acceso, el agente puede usar los archivos, la red y las sesiones disponibles para tu usuario de Ubuntu.', url: docs.bridge },
     ],
     integrations: 'Elige las herramientas de tu proyecto',
-    groups: ['Código', 'Compilación', 'Servicios', 'Despliegue'],
     tools: 'Ver integraciones',
     control: 'Cerrar el menú mantiene activo el acceso de Local Bridge. Puedes retirarlo desde la consola. Los resultados que compartas con ChatGPT salen del entorno local.',
-    method: 'Cómo planifica, prueba y revisa el agente con Project OS',
     help: 'Resolver problemas',
     recovery: 'Actualizar y recuperar',
     footerLinks: ['Guía de uso', 'Versiones', 'Soporte', 'Informar de una vulnerabilidad', 'Privacidad', 'Apache-2.0', 'Política de marca'],
     independence: 'Luchtar es un proyecto independiente de CodeFusion. OpenAI no lo patrocina ni lo avala.',
     licensing: 'Apache-2.0 cubre el software. Las marcas se rigen por sus propias condiciones.',
   },
-} satisfies Record<Language, Content>;
+} as const;

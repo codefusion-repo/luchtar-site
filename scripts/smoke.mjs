@@ -50,8 +50,13 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(html.includes(`hreflang="${alternate}" href="${origin}${url}"`), file);
   }
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  assert.equal([...html.matchAll(/<details\b/g)].length, 3);
-  assert.equal([...html.matchAll(/<summary>/g)].length, 3);
+  const examples = [...html.matchAll(/<article>([\s\S]+?)<\/article>/g)].map(m => m[1]);
+  assert.equal(examples.length, 3, file);
+  assert.match(examples[0], /Flutter.*Supabase.*APK/);
+  assert.ok(examples[1].includes(project + '#pruebas-internas-en-google-play'));
+  assert.match(examples[1], /Flame.*Unity CLI.*AAB.*Play Console/);
+  assert.match(examples[1], lang === 'es' ? /autorización.*pruebas internas/ : /approval.*internal testing/);
+  assert.match(examples[2], /Luchtar QA.*v[ií]deo.*(logs|registros)/);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
   assert.ok(html.includes('project-os-v3/blob/main/PROJECT_OS.md'), file);
   assert.doesNotMatch(html, /curl\.exe|Invoke-Expression|\biex\b/i, file);
