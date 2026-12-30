@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { content, docs, type Language } from '../site';
+import { content, docs, tools, type Language } from '../site';
 
 interface Props {
   lang: Language;
@@ -20,16 +20,17 @@ const copy = content[lang];
           <a class="button primary" href={docs.install}>{copy.start} <span aria-hidden="true">↗</span></a>
           <a class="button" href="#overview">{copy.overview} <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="start-note">{copy.note}</p>
       </div>
       <figure class="monitor">
-        <figcaption><img src="/brand/isotipo-dark.svg" width="34" height="34" alt="" /> Job Monitor</figcaption>
+        <figcaption><img src="/brand/isotipo-dark.svg" width="34" height="34" alt="" /> Job Monitor <small>{copy.sample}</small></figcaption>
         <blockquote>{copy.task}</blockquote>
         <ul role="list">
-          <li><span>store / test</span><strong>SUCCEEDED</strong></li>
-          <li><span>mobile / build</span><strong>RUNNING</strong></li>
+          <li><span>{copy.rows[0]}</span><strong>SUCCEEDED</strong></li>
+          <li><span>{copy.rows[1]}</span><strong>RUNNING</strong></li>
         </ul>
         <p>{copy.monitor}</p>
-        <small>{copy.sample}</small>
+        <a href={docs.jobs}>{copy.jobs} <span aria-hidden="true">↗</span></a>
       </figure>
     </div>
   </section>
@@ -75,8 +76,8 @@ const copy = content[lang];
   <section class="wrap section" id="integrations" aria-labelledby="tools-title">
     <h2 id="tools-title">{copy.integrations}</h2>
     <dl class="integration-grid">
-      {copy.groups.map(({ title, text }) => (
-        <div><dt>{title}</dt><dd>{text}</dd></div>
+      {copy.groups.map((title, i) => (
+        <div><dt>{title}</dt><dd>{tools[i]}</dd></div>
       ))}
     </dl>
     <p class="control">{copy.control}</p>

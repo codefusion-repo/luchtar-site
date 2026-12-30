@@ -19,8 +19,8 @@ const headings = new Set(guide?.match(/^#{2,4} .+$/gm)?.map(line =>
   line.replace(/^#+ /, '').toLowerCase().replaceAll(' ', '-')));
 let baseline;
 const pages = [
-  ['index.html', 'en', '/', 'Give your agent a task.'],
-  ['es/index.html', 'es', '/es/', 'Pide una tarea.'],
+  ['index.html', 'en', '/', 'Run tests and builds'],
+  ['es/index.html', 'es', '/es/', 'Prueba y compila'],
   ['404.html', 'en', '/404.html', 'Page not found'],
 ];
 
@@ -54,12 +54,19 @@ for (const [file, lang, path, heading] of pages) {
   assert.equal([...html.matchAll(/<summary>/g)].length, 3);
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
   assert.ok(html.includes('project-os-v3/blob/main/PROJECT_OS.md'), file);
-  assert.doesNotMatch(html, /curl\.exe|Invoke-Expression|\biex\b|<script\b/i, file);
+  assert.doesNotMatch(html, /curl\.exe|Invoke-Expression|\biex\b/i, file);
+  assert.doesNotMatch(html, /fallo en tu equipo|bug on your own machine|Deja todo en local|Keep both local/i, file);
+  const hero = html.match(/<section class="hero"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(hero?.includes('Ubuntu') && hero.includes('ChatGPT'), file);
+  assert.ok(hero.includes(lang === 'en' ? 'without ChatGPT' : 'sin ChatGPT'), file);
+  assert.ok(hero.includes('href="' + project + '#instalar-y-actualizar"'), file);
+  assert.ok(hero.includes('href="#overview"'), file);
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
   const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
   baseline ??= sections;
   assert.deepEqual(sections, baseline, 'Both languages must reach the same guide sections');
-  for (const anchor of ['instalar-y-actualizar', 'primera-tarea', 'proyectos-y-memoria', 'job-monitor', 'qa-android-asistido']) {
+  for (const anchor of ['instalar-y-actualizar', 'configuración-inicial', 'conectar-con-chatgpt', 'primera-tarea',
+                        'proyectos-y-memoria', 'job-monitor', 'qa-android-asistido']) {
     assert.ok(sections.has(anchor), anchor);
   }
   if (guide !== undefined) {
@@ -67,7 +74,7 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(guide.includes('curl.exe -fsSL -o luchtar-install.ps1 ' + origin + installer));
   }
   for (const term of ['PowerShell', 'WorkOS', 'Job Monitor', 'Local Bridge', 'Android',
-                      lang === 'en' ? 'Sample projects' : 'Proyectos de ejemplo']) {
+                      lang === 'en' ? 'Windows drives' : 'unidades de Windows']) {
     assert.ok(html.includes(term), file);
   }
 }
