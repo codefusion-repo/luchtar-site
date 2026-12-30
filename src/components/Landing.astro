@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = content[lang];
+const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://luchtar.codefusion.cl/luchtar-install.ps1; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`;
 ---
 <BaseLayout lang={lang}>
   <section class="hero" aria-labelledby="hero-title">
@@ -17,7 +18,7 @@ const copy = content[lang];
         <h1 id="hero-title">{copy.headline[0]} <span>{copy.headline[1]}</span></h1>
         <p class="hero-description">{copy.description}</p>
         <div class="actions">
-          <a class="button primary" href={docs.install}>{copy.start} <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#quickstart">{copy.start} <span aria-hidden="true">↓</span></a>
           <a class="button" href="#overview">{copy.overview} <span aria-hidden="true">↓</span></a>
         </div>
         <p class="start-note">{copy.note}</p>
@@ -55,16 +56,25 @@ const copy = content[lang];
         <h2 id="start-title">{copy.quickstart}</h2>
         <p class="section-intro">{copy.requirements}</p>
         <div class="actions">
-          <a class="button primary" href={docs.product}>{copy.guide} <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href={docs.install}>{copy.guide} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <ol class="steps">
-        {copy.steps.map(({ title, text, url }) => (
-          <li>
-            <h3><a href={url}>{title}</a></h3>
-            <p>{text}</p>
-          </li>
-        ))}
+        <li>
+          <h3>{copy.register}</h3>
+          <p>{copy.install}</p>
+          <pre><code>{registration}</code></pre>
+        </li>
+        <li>
+          <h3>{copy.launch}</h3>
+          <p>{copy.review}</p>
+          <pre><code>luchtar</code></pre>
+        </li>
+        <li>
+          <h3><a href={docs.setup}>{copy.choose}</a></h3>
+          <p><a href={docs.first}>Codex</a> · {copy.codex}</p>
+          <p><a href={docs.bridge}>ChatGPT</a> · {copy.bridge}</p>
+        </li>
       </ol>
     </div>
   </section>

@@ -135,6 +135,15 @@ blockquote {
 .steps { min-width: 0; margin: 0; padding-inline-start: 1.7rem; }
 .steps li { padding-inline-start: .35rem; }
 .steps li + li { margin-top: 1.15rem; }
+.steps pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+  background: var(--dark);
+  padding: .9rem;
+  border-left: 2px solid var(--lime);
+}
+.steps code { font: .92rem/1.6 var(--mono); }
 .steps li::marker { font-family: var(--mono); color: var(--lime); }
 
 dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }

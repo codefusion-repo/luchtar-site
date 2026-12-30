@@ -11,7 +11,7 @@ interface Props {
 
 const { lang, missing = false } = Astro.props;
 const copy = content[lang];
-const title = missing ? '404 | Luchtar' : copy.title;
+const title = missing ? '404 | Luchtar' : copy.headline.join(' ');
 const canonical = new URL(routes[lang], Astro.site);
 const navIds = ['overview', 'quickstart', 'integrations'];
 const footerUrls = [docs.product, docs.releases, docs.support, docs.security, docs.privacy, docs.license, docs.trademarks];
