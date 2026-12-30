@@ -9,6 +9,10 @@ interface Props {
 const { lang } = Astro.props;
 const copy = content[lang];
 const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://luchtar.codefusion.cl/luchtar-install.ps1; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`;
+const commands = [
+  { title: copy.register, text: copy.install, command: registration },
+  { title: copy.launch, text: copy.review, command: 'luchtar' },
+];
 ---
 <BaseLayout lang={lang}>
   <section class="hero" aria-labelledby="hero-title">
@@ -60,16 +64,26 @@ const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://lu
         </div>
       </div>
       <ol class="steps">
-        <li>
-          <h3>{copy.register}</h3>
-          <p>{copy.install}</p>
-          <pre><code>{registration}</code></pre>
-        </li>
-        <li>
-          <h3>{copy.launch}</h3>
-          <p>{copy.review}</p>
-          <pre><code>luchtar</code></pre>
-        </li>
+        {commands.map(({ title, text, command }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <div class="command">
+              <div class="command-bar">
+                <span role="status">PowerShell</span>
+                <button type="button" hidden aria-label={`${copy.clipboard.copy} · ${title}`}
+                  data-success={copy.clipboard.success} data-manual={copy.clipboard.manual}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="5" y="5" width="9" height="10" rx="1.5" />
+                    <path d="M3 11H2V1h9v2" />
+                  </svg>
+                  {copy.clipboard.copy}
+                </button>
+              </div>
+              <pre><code>{command}</code></pre>
+            </div>
+          </li>
+        ))}
         <li>
           <h3><a href={docs.setup}>{copy.choose}</a></h3>
           <p><a href={docs.first}>Codex</a> · {copy.codex}</p>
@@ -94,3 +108,24 @@ const registration = String.raw`curl.exe -fsSL -o luchtar-install.ps1 https://lu
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  for (const block of document.querySelectorAll('.command')) {
+    const button = block.querySelector('button')!;
+    const code = block.querySelector('code')!;
+    const status = block.querySelector('[role="status"]')!;
+    let reset: number;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        status.textContent = button.dataset.success!;
+        reset = window.setTimeout(() => { status.textContent = 'PowerShell'; }, 2500);
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent = button.dataset.manual!;
+      }
+    });
+  }
+</script>

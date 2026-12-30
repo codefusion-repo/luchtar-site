@@ -19,7 +19,7 @@ body { line-height: 1.55; }
 h1, h2, h3 { line-height: 1.12; }
 a { color: var(--cyan); text-underline-offset: .2em; }
 a:hover { color: var(--lime); }
-a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
 
@@ -135,15 +135,34 @@ blockquote {
 .steps { min-width: 0; margin: 0; padding-inline-start: 1.7rem; }
 .steps li { padding-inline-start: .35rem; }
 .steps li + li { margin-top: 1.15rem; }
-.steps pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  user-select: all;
-  background: var(--dark);
-  padding: .9rem;
-  border-left: 2px solid var(--lime);
+.command { margin-block: 1rem; background: var(--dark); border-left: 2px solid var(--lime); }
+.command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: .2rem .45rem .2rem .9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+  color: var(--steel);
 }
-.steps code { font: .92rem/1.6 var(--mono); }
+.command button {
+  min-height: 44px;
+  padding-inline: .65rem;
+  border: none;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.command button:hover { background: var(--slate); color: var(--lime); }
+.command svg { vertical-align: text-bottom; margin-right: .25rem; }
+.command pre { margin: 0; padding: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.command code { font: .92rem/1.6 var(--mono); }
 .steps li::marker { font-family: var(--mono); color: var(--lime); }
 
 dt { color: var(--cyan); font-size: .84rem; margin-bottom: .45rem; }

@@ -28,7 +28,7 @@ for (const [file, lang, path, heading] of pages) {
   const html = await read(file);
   assert.ok(html.includes(`<html lang="${lang}">`), file);
   assert.ok(html.includes(heading), file);
-  assert.doesNotMatch(html, /<script\b/, file);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc="(?:https?:)?\/\//i, file);
 
   for (const [, target] of html.matchAll(/\b(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
     const url = new URL(target, new URL(path, origin));
@@ -41,6 +41,7 @@ for (const [file, lang, path, heading] of pages) {
   }
 
   if (file === '404.html') {
+    assert.doesNotMatch(html, /<script\b/, file);
     assert.ok(html.includes('name="robots" content="noindex"'));
     continue;
   }
@@ -63,6 +64,9 @@ for (const [file, lang, path, heading] of pages) {
   assert.ok(html.includes('project-os-v3/blob/main/local-bridge/SECURITY.md#privacidad'), file);
   assert.ok(html.includes('project-os-v3/blob/main/PROJECT_OS.md'), file);
   assert.doesNotMatch(html, /Invoke-Expression|\biex\b/i, file);
+  const buttons = [...html.matchAll(/<button\b[^>]*data-success="([^"]+)"[^>]*data-manual="[^"]+"/g)];
+  assert.deepEqual(buttons.map(m => m[1]), Array(2).fill(lang === 'es' ? 'Copiado' : 'Copied'));
+  assert.ok(html.includes('<script type="module"'), file);
   const commands = [...html.matchAll(/<pre><code>(.*?)<\/code><\/pre>/gs)].map(m => m[1]);
   assert.deepEqual(commands, [
     String.raw`curl.exe -fsSL -o luchtar-install.ps1 ${origin}${installer}; if ($LASTEXITCODE -eq 0) { .\luchtar-install.ps1 }`,
