@@ -80,6 +80,10 @@ for (const [file, lang, path, heading] of pages) {
   assert.ok(hero.includes('href="#overview"'), file);
   assert.ok(html.includes(lang === 'es' ? 'Memoria inteligente' : 'Smart project memory'), file);
   assert.ok(html.includes(lang === 'es' ? 'Selección automática de skills' : 'Automatic skill selection'), file);
+  const shared = html.match(/<dl class="wrap shared">([\s\S]+?)<\/dl>/)?.[1];
+  assert.ok(shared, file);
+  assert.match(shared, /Drive.*Gmail.*Workspace/s);
+  assert.match(shared, lang === 'es' ? /dependencias obligatorias.*una sola consulta/ : /required guides.*one request/);
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1]));
   const sections = new Set(links.filter(url => url.startsWith(project + '#')).map(url => url.split('#')[1]));
   baseline ??= sections;
@@ -89,6 +93,11 @@ for (const [file, lang, path, heading] of pages) {
     assert.ok(sections.has(anchor), anchor);
   }
   if (guide !== undefined) {
+    const catalog = guide.split('### Guías oficiales')[1].split('\n### ')[0];
+    const counts = [...catalog.matchAll(/^\| [^|]+ \| (\d+) \|/gm)].map(row => Number(row[1]));
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    assert.ok(html.includes(lang === 'es' ? `${total} guías oficiales de ${counts.length} integraciones`
+      : `${total} official guides across ${counts.length} integrations`), file);
     for (const anchor of sections) assert.ok(headings.has(anchor), 'Missing guide section: ' + anchor);
     for (const command of commands) assert.ok(guide.includes('\n' + command + '\n'));
   }
